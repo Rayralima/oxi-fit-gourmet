@@ -16,14 +16,18 @@
   <header class="topo">
     <div class="container topo-conteudo">
       <a href="#" class="logo" aria-label="Oxi Fit Gourmet - Página inicial">
-        <span class="logo-marca">
-          <span class="logo-oxi-fit">Oxi Fit</span>
+        <span class="logo-conjunto">
+          <img
+            src="images/logoT.png"
+            alt="Oxi Fit"
+            class="logo-imagem"
+          />
           <span class="logo-gourmet">Gourmet</span>
         </span>
         <span class="logo-slogan">Sabor Natural, Vida Saudável</span>
       </a>
 
-      <nav class="menu">
+      <nav class="menu" aria-label="Navegação principal">
         <a href="#como-e-feito">Como é feito</a>
         <a href="#cardapio">Cardápio</a>
         <a href="#depoimentos">Depoimentos</a>
@@ -139,6 +143,13 @@
 
         <div class="grid-produtos">
           <article class="card-produto" data-categoria="detox">
+            <img
+              src="images/sucodetoxR.jpg"
+              data-img-r="images/sucodetoxR.jpg"
+              data-img-h="images/sucodetoxH.jpg"
+              alt="Garrafa de Detox Verde Oxi Fit com couve, abacaxi, limão e coco"
+              class="card-imagem"
+            />
             <span class="categoria-label">Suco Detox</span>
             <h3>Detox Verde Oxi Fit</h3>
             <p>Couve, abacaxi, gengibre, hortelã, limeia, limão e água de coco prensados a frio.</p>
@@ -156,6 +167,13 @@
           </article>
 
           <article class="card-produto" data-categoria="gourmet">
+            <img
+              src="images/sucoabacaxihortelaR.jpg"
+              data-img-r="images/sucoabacaxihortelaR.jpg"
+              data-img-h="images/sucoabacaxihortelaH.jpg"
+              alt="Garrafa de Suco Gourmet de Abacaxi com Hortelã e Gengibre"
+              class="card-imagem"
+            />
             <span class="categoria-label">Suco Gourmet</span>
             <h3>Abacaxi com Hortelã &amp; Gengibre</h3>
             <p>Combinação refrescante e aromática, feita na hora sem adição de açúcar.</p>
@@ -173,6 +191,13 @@
           </article>
 
           <article class="card-produto" data-categoria="shakes">
+            <img
+              src="images/vitaminabananacacauR.jpg"
+              data-img-r="images/vitaminabananacacauR.jpg"
+              data-img-h="images/vitaminabananacacauH.jpg"
+              alt="Garrafa de Vitamina Cremosa de Banana e Cacau"
+              class="card-imagem"
+            />
             <span class="categoria-label">Shakes &amp; Vitaminas</span>
             <h3>Vitamina Cremosa de Banana &amp; Cacau</h3>
             <p>Textura cremosa e sabor equilibrado para o lanche ou pós-treino.</p>
@@ -190,6 +215,13 @@
           </article>
 
           <article class="card-produto" data-categoria="shakes">
+            <img
+              src="images/shakemorangoR.jpg"
+              data-img-r="images/shakemorangoR.jpg"
+              data-img-h="images/shakemorangoH.jpg"
+              alt="Garrafa de Shake de Morango com Aveia"
+              class="card-imagem"
+            />
             <span class="categoria-label">Shakes &amp; Vitaminas</span>
             <h3>Shake de Morango com Aveia</h3>
             <p>Fruta fresca com cremosidade e toque nutritivo de aveia.</p>
@@ -205,6 +237,30 @@
               </a>
             </div>
           </article>
+        </div>
+
+        <div class="cardapio-contato" aria-label="Canais de contato e redes sociais">
+          <span class="cardapio-contato-item">
+            <strong>WhatsApp / Telefone:</strong>
+            <a
+              href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20card%C3%A1pio."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              (00) 98765-4321
+            </a>
+          </span>
+          <span class="cardapio-contato-separador" aria-hidden="true">•</span>
+          <span class="cardapio-contato-item">
+            <strong>Instagram:</strong>
+            <a
+              href="https://instagram.com/oxifitgourmet.exemplo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @oxifitgourmet.exemplo
+            </a>
+          </span>
         </div>
       </div>
     </section>
@@ -231,12 +287,25 @@
 
   <footer class="rodape">
     <div class="container rodape-conteudo">
-      <div>
-        <div class="logo-marca logo-rodape">
-          <span class="logo-oxi-fit">Oxi Fit</span>
+      <div class="rodape-marca">
+        <div class="logo-conjunto logo-rodape">
+          <img
+            src="images/logoT.png"
+            alt="Oxi Fit"
+            class="logo-imagem logo-imagem-rodape"
+          />
           <span class="logo-gourmet">Gourmet</span>
         </div>
-        <p class="rodape-sub">Sabor Natural, Vida Saudável • Encomendas: (00) 98765-4321</p>
+        <p class="rodape-sub">
+          Sabor Natural, Vida Saudável • Encomendas: (00) 98765-4321 • Instagram:
+          <a
+            href="https://instagram.com/oxifitgourmet.exemplo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @oxifitgourmet.exemplo
+          </a>
+        </p>
       </div>
 
       <a
@@ -250,22 +319,6 @@
     </div>
   </footer>
 
-  <script>
-    const botoes = document.querySelectorAll(".filtro-btn");
-    const cards = document.querySelectorAll(".card-produto");
-
-    botoes.forEach((botao) => {
-      botao.addEventListener("click", () => {
-        botoes.forEach((b) => b.classList.remove("ativo"));
-        botao.classList.add("ativo");
-        const categoria = botao.dataset.categoria;
-
-        cards.forEach((card) => {
-          const corresponde = categoria === "todos" || card.dataset.categoria === categoria;
-          card.style.display = corresponde ? "flex" : "none";
-        });
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>

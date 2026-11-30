@@ -53,53 +53,84 @@ body {
 .logo {
   display: inline-flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   text-decoration: none;
   color: var(--texto);
 }
 
-.logo-marca {
+.logo-conjunto {
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  line-height: 1;
+  align-items: flex-end;
+  gap: 6px;
 }
 
-.logo-oxi-fit {
-  font-family: "Lobster Two", Georgia, cursive;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1.95rem;
-  color: var(--verde-escuro);
-  letter-spacing: 0.01em;
+.logo-imagem {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-imagem-rodape {
+  height: 70px;
 }
 
 .logo-gourmet {
   font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
   font-weight: 500;
-  font-size: 1.3rem;
-  color: var(--texto);
+  font-size: 1.05rem;
+  color: var(--verde);
+  line-height: 1.25;
+  padding-bottom: 4px;
+  letter-spacing: 0.02em;
 }
 
 .logo-slogan {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  font-weight: 500;
   color: var(--muted);
-  margin-top: 3px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
 }
 
 .menu {
   display: flex;
-  gap: 22px;
+  gap: 24px;
 }
 
 .menu a {
+  position: relative;
   text-decoration: none;
   color: var(--muted);
   font-weight: 600;
   font-size: 0.95rem;
+  padding-bottom: 4px;
+  transition: color 0.18s ease;
 }
 
-.menu a:hover {
-  color: var(--verde);
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--verde);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--verde-escuro);
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .btn {
@@ -420,6 +451,39 @@ body {
   text-decoration: underline;
 }
 
+.cardapio-contato {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.cardapio-contato-item a,
+.rodape-sub a {
+  color: var(--verde-escuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cardapio-contato-item a:hover,
+.rodape-sub a:hover {
+  color: var(--laranja-escuro);
+  text-decoration: underline;
+}
+
+.cardapio-contato-separador {
+  color: var(--borda);
+  font-weight: 700;
+}
+
 .grid-depoimentos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -458,12 +522,9 @@ body {
   gap: 16px;
 }
 
-.logo-rodape .logo-oxi-fit {
-  font-size: 1.7rem;
-}
-
 .logo-rodape .logo-gourmet {
-  font-size: 1.15rem;
+  font-size: 0.98rem;
+  padding-bottom: 4px;
 }
 
 .rodape-sub {
@@ -495,11 +556,34 @@ body {
     width: 100%;
   }
 
-  .logo-oxi-fit {
-    font-size: 1.65rem;
+  .logo-imagem {
+    height: 52px;
   }
 
   .logo-gourmet {
-    font-size: 1.12rem;
+    font-size: 0.95rem;
+    padding-bottom: 3px;
   }
+
+  .logo-slogan {
+    font-size: 0.68rem;
+  }
+
+  .cardapio-contato-separador {
+    display: none;
+  }
+}
+
+.card-imagem {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.card-imagem.modo-horizontal {
+  aspect-ratio: 3 / 2;
 }
