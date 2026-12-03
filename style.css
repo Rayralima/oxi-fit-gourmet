@@ -586,3 +586,81 @@ body {
 .card-imagem.modo-horizontal {
   aspect-ratio: 3 / 2;
 }
+
+.guia-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.guia-cat-btn {
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--surface);
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.guia-cat-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--verde);
+}
+
+.guia-cat-btn.ativo {
+  background: var(--verde);
+  color: #ffffff;
+  border-color: var(--verde);
+}
+
+.guia-bebidas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.guia-bebida-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.guia-bebida-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--laranja);
+  color: var(--texto);
+}
+
+.guia-bebida-btn.ativo {
+  background: rgba(242, 124, 30, 0.14);
+  color: var(--laranja-escuro);
+  border-color: var(--laranja);
+}
+
+@media (max-width: 600px) {
+  .guia-categorias,
+  .guia-bebidas {
+    justify-content: flex-start;
+  }
+
+  .guia-cat-btn,
+  .guia-bebida-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}

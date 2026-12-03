@@ -80,47 +80,45 @@
         <div class="cabecalho-secao centralizado">
           <span class="tag">Oxi Fit Gourmet</span>
           <h2>Como é feito e benefícios</h2>
-          <p>Combinações naturais pensadas para nutrir, refrescar e cuidar do seu dia a dia.</p>
+          <p>Escolha uma categoria e clique na bebida para ver ingredientes, preparo e benefícios na mesma página.</p>
         </div>
 
-        <div class="detox-grid">
+        <div class="guia-categorias" role="tablist" aria-label="Categorias para ver preparo e benefícios">
+          <button type="button" class="guia-cat-btn ativo" data-guia-cat="sucos-gourmet">Sucos Gourmet</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="suco-detox">Suco Detox</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="suco-funcional">Suco Funcional</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="suco-desincha">Suco Desincha</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="suco-imunidade">Suco Imunidade</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="vitamina-energia">Vitamina Energia</button>
+          <button type="button" class="guia-cat-btn" data-guia-cat="shake-proteico">Shake Proteico</button>
+        </div>
+
+        <div class="guia-bebidas" id="guia-bebidas" aria-label="Bebidas da categoria selecionada"></div>
+
+        <div class="detox-grid" id="guia-detalhes">
           <div class="detox-col">
             <h3>Ingredientes</h3>
-            <ul class="lista-ingredientes">
-              <li>Frutas frescas e selecionadas</li>
-              <li>Folhas de couve e hortelã</li>
-              <li>Gengibre, cúrcuma e canela</li>
-              <li>Limão, laranja, abacaxi, manga e uva</li>
-              <li>Aveia em flocos e cacau 100%</li>
-              <li>Whey Protein nas opções proteicas</li>
-              <li>Água gelada ou leite gelado</li>
-            </ul>
+            <ul class="lista-ingredientes" id="guia-lista-ingredientes"></ul>
           </div>
 
           <div class="detox-col detox-destaque">
-            <h3>Como é feito</h3>
-            <p class="texto-preparo">
-              Cada bebida é preparada com ingredientes selecionados e medidas equilibradas — com sucos sem coar ou com gelo e frutas frescas quando indicado — para manter sabor, textura e frescor.
-            </p>
+            <span class="badge-laranja" id="guia-badge-categoria">Sucos Gourmet</span>
+            <h3 id="guia-titulo-bebida">Abacaxi com Hortelã — R$ 7,00</h3>
+            <p class="texto-preparo" id="guia-texto-preparo"></p>
             <a
+              id="guia-link-whats"
               class="btn btn-primario"
-              href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Oxi%20Fit%20Gourmet."
+              href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Hortel%C3%A3."
               target="_blank"
               rel="noopener noreferrer"
             >
-              Peça já o seu no WhatsApp
+              Pedir esta opção no WhatsApp
             </a>
           </div>
 
           <div class="detox-col">
             <h3>Benefícios</h3>
-            <ul class="lista-beneficios">
-              <li><strong>Refrescância</strong> e sabor natural no dia a dia</li>
-              <li><strong>Combinações funcionais</strong> para cada momento</li>
-              <li><strong>Fibras e nutrientes</strong> de frutas e vegetais</li>
-              <li><strong>Energia e saciedade</strong> com vitaminas e aveia</li>
-              <li><strong>Apoio proteico</strong> para treinos e lanches</li>
-            </ul>
+            <ul class="lista-beneficios" id="guia-lista-beneficios"></ul>
           </div>
         </div>
       </div>
