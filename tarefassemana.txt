@@ -1,0 +1,87 @@
+Por favor, obedecer o nível de critério de Prioridade sendo: 1(urgente), 2(moderado), 3(leve)
+Para subir qualquer alteração no github primeiro crie uma nova branch que irei analisar o que for feito e abrir um pullrequest
+Qualquer dúvida pode falar comigo, estou a disposição.
+
+Prioridade 1: Avaliar quais desses sucos seria interessante por e Adicionar os sucos na sessão: Cardápio/Menu de acordo com os filtros
+    - Sucos Gourmet
+        - Suco de Coco com Morango
+        - Suco de Abacaxi com Coco
+        - Suco de coco com Gengibre
+        - Suco de Abacaxi com Hibisco (abacaxi, couve, hibisco)
+        - Suco de Laranja, mamão e uva passa
+        - Suco de Maracujá com Morango (esse vai)
+        - Suco de Uva com Morango (esse vai)
+        - Suco de Abacaxi com Laranja (esse vai)
+        - Suco de Manga com limão
+        - Suco de Goiaba com maracujá
+        - Suco de Kiwi e Pêra
+        - Suco de laranja, manga e banana
+        - Suco de Abacaxi com Laranja
+        - Suco de Romã
+        - Suco de Laranja, goiaba e abacaxi
+        - Suco de Graviola e maçã
+        - Suco de Caju com limão e hortelã
+        - Suco de Lichia com Morango
+        - Suco de Acerola com Laranja
+        - Suco de Acerola com Maracujá
+        - Suco de amora com água de coco
+        - Suco de caju picante (caju, tangerina, pimenta dedo-de-moça, cenoura, água de coco e hortelã)
+        - Suco de Caju com abacaxi
+        - Suco de caju com Acerola
+        - Suco de amora com água de coco
+    - Suco Detox
+        - suco Detox de Coco com Limão (água de coco, limão e hortelã)
+        - Suco Detox Vermelho (beterraba, cenoura, maçã vermelha e gengibre)
+        - Limpa Corpo (maçã verde, limão, pepino, hortelã e água de coco)
+        - Suco de Espinafre e maçã (definir nome)
+        - Suco de Cenoura com Limão (definir nome)
+        - Suco de Cenoura, maçã e laranja (definir nome) ( esse vai)
+        - Suco Detox de Maracujá (couve, maracujá, gengibre, limão e cenoura)
+        - Suco Detox de Caju (couve, caju, ceoura, linhaça, gérmem de trigo tostato)
+    - Suco Desincha
+        - Suco Anti-Inchaço Rosa (melancia, morango, limão e Gourmetengibre)
+        - Suco Anti-Inchaço Roxo (beterraba, uva roxa, limão e gengibre)
+        - Suco Anti-Inchaço melancia (melancia, limão, hortelã e gengibre)
+        - Suco Anti-Inchaço abacaxi (abacaxi, hortelã e gengibre)
+        - Suco Anti-Inchaço capim cidreira (capim cidreira, hortelã, limão e gengibre)
+    - Suco Funcional
+        - Suco Crescimento Capilar (beterraba, maçã, morango, laranja, chia)
+        - Suco Digestivo mamão (mamão, limão e chia)
+        - Suco Digestivo Abacaxi (abacaxi, cenoura, erva-doce e limão)
+        - Suco Antioxidante (uva roxa, limão e gengibre)
+        - Suco Queima Gordura (cenoura, gengibre, maçã e limão)
+        - Suco rosa (beterraba, morango e laranja)(definir nome)
+        - Suco Anti-Inflamatório (manga, maracujá e gengibre)
+        - Suco Seca Barriga (berinjela, limão, pepino, laranja, gengibre, hortelã)
+        - Suco Afina Cintura (abacaxi, casca de maçã e gengibre)
+        - Suco Reduz Colesterol (cenoura, maçã, gengibre e ramo de salsinha)
+        - Suco Imnunidade (laranja, cenoura, abacaxi e gengibre)
+        - Suco Pele bonita (laranja e cenoura)
+        - Suco Bronzeador (cenoura, beterraba e laranja)
+        - Suco do coração (uva e chia)
+        - Suco Acelera Metabolismo (açaí, abacaxi e guaraná em pó)
+        - Suco Terapêutico de Cúrcuma (laranja, cenoura, açafrão ou cúrcuma e gengibre)
+    - Vitamina
+            - Vitamina Detox de Banana e Maçã
+            - Vitamina FIT Verde (maçã e couve)
+            - Vitamina de Abacaxi com Morango (leite, abacaxi e morango)
+            - Vitamina Seca Barriga (leite, banana, maçã, chia e linhaça)
+            - Vitamina de açaí
+        
+Prioridade 2: No menu do Cardápio Adicionar o filtro Smoothie (ou pode deixar como Vitamina)
+    - Smoothie
+        - Pitaya e Hibisco (Pitaya, hibisco, banana, iorgute ou leite de coco, mel)
+
+Prioridade 2: Adicionar filtro no menu: Suchá
+    - Suchá
+        - Suchá de Hibisco com frutas cítricas (hibisco e maracujá)
+        - Suchá Calmante (chá de camomila, maçã e limão)
+        - Suchá de Maçã Verde com Chá Verde
+
+Prioridade 3: Atualizar a sessão de como é feito e seus benefícios
+    - Deixar apenas a parte de ingredientes e os benefícios, remover a sessão do meio que fala do preparo e o valor.
+
+Prioridade 3: Melhorar a seção Destaque 
+    - Incluir foto
+    - Deixar mais responsivo
+    - Incluir ícones de acordo com a estétic do rótulo
