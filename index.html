@@ -48,7 +48,6 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-texto">
-          <span class="tag">Sabor Natural, Vida Saudável</span>
           <h1>Sucos gourmet, detox, funcionais, vitaminas e shakes feitos com frescor.</h1>
           <p>
             Bebidas preparadas com cuidado para acompanhar sua rotina — dos sucos naturais e funcionais às vitaminas e shakes proteicos — com encomenda rápida pelo WhatsApp.
@@ -59,31 +58,49 @@
           </div>
         </div>
 
-        <div class="hero-card">
-          <span class="badge-laranja">Destaque da casa</span>
-          <h2>Suco Detox — Oxi Fit Gourmet</h2>
-          <p class="hero-card-desc">
-            Preparado com ingredientes naturais e frescos para apoiar a rotina diária, sem excessos e com praticidade na encomenda.
-          </p>
-          <ul class="lista-resumo">
-            <li>Suco Verde e Antitoxinas</li>
-            <li>Opções funcionais, detox e desincha</li>
-            <li>Vitaminas de energia e shakes proteicos</li>
-            <li>Pedido direto pelo WhatsApp</li>
-          </ul>
+        <div class="hero-destaque" aria-label="Destaque da casa">
+          <button
+            type="button"
+            class="hero-destaque-midia"
+            id="hero-destaque-btn"
+            title="Clique para alternar o destaque"
+          >
+            <img
+              id="hero-destaque-img"
+              src="images/SDsucoverde.jpg"
+              alt="Suco Verde (Couve, Abacaxi, Limão e Gengibre)"
+              class="hero-destaque-img"
+            />
+            <span class="hero-destaque-dica">Trocar destaque</span>
+          </button>
+
+          <div class="hero-destaque-info">
+            <h2 class="hero-destaque-titulo-principal">Destaques da Casa</h2>
+            <h3 class="hero-destaque-subtitulo" id="hero-destaque-titulo">Suco Verde — Suco Detox</h3>
+            <p class="hero-card-desc" id="hero-destaque-desc">
+              Couve, abacaxi, limão e gengibre preparados na hora para apoiar a rotina diária com frescor e leveza.
+            </p>
+            <ul class="lista-resumo" id="hero-destaque-lista">
+              <li>Suco Verde e Antitoxinas</li>
+              <li>Sucos gourmet, funcionais e desincha</li>
+              <li>Vitaminas de energia e shakes proteicos</li>
+              <li>Pedido direto pelo WhatsApp</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="como-e-feito" class="secao secao-detox">
-      <div class="container">
+      <div class="container como-e-feito-wrapper">
         <div class="cabecalho-secao centralizado">
           <span class="tag">Oxi Fit Gourmet</span>
           <h2>Como é feito e benefícios</h2>
-          <p>Escolha uma categoria e clique na bebida para ver ingredientes, preparo e benefícios na mesma página.</p>
+          <p>Filtre pela categoria e escolha o suco para conferir os ingredientes e os benefícios.</p>
         </div>
 
-        <div class="guia-categorias" role="tablist" aria-label="Categorias para ver preparo e benefícios">
+        <!-- Filtro por categoria -->
+        <div class="guia-categorias" role="tablist" aria-label="Filtrar por categoria">
           <button type="button" class="guia-cat-btn ativo" data-guia-cat="sucos-gourmet">Sucos Gourmet</button>
           <button type="button" class="guia-cat-btn" data-guia-cat="suco-detox">Suco Detox</button>
           <button type="button" class="guia-cat-btn" data-guia-cat="suco-funcional">Suco Funcional</button>
@@ -93,33 +110,55 @@
           <button type="button" class="guia-cat-btn" data-guia-cat="shake-proteico">Shake Proteico</button>
         </div>
 
-        <div class="guia-bebidas" id="guia-bebidas" aria-label="Bebidas da categoria selecionada"></div>
+        <!-- Filtro por suco/bebida dentro da categoria -->
+        <div class="guia-bebidas" id="guia-bebidas" aria-label="Filtrar por suco"></div>
 
         <div class="detox-grid" id="guia-detalhes">
           <div class="detox-col">
             <h3>Ingredientes</h3>
-            <ul class="lista-ingredientes" id="guia-lista-ingredientes"></ul>
+            <ul class="lista-ingredientes" id="guia-lista-ingredientes">
+              <li>100g de abacaxi</li>
+              <li>5 folhas de hortelã</li>
+              <li>180 ml de água gelada</li>
+              <li>2 pedras de gelo</li>
+            </ul>
           </div>
 
-          <div class="detox-col detox-destaque">
-            <span class="badge-laranja" id="guia-badge-categoria">Sucos Gourmet</span>
-            <h3 id="guia-titulo-bebida">Abacaxi com Hortelã — R$ 7,00</h3>
-            <p class="texto-preparo" id="guia-texto-preparo"></p>
-            <a
-              id="guia-link-whats"
-              class="btn btn-primario"
-              href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Hortel%C3%A3."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Pedir esta opção no WhatsApp
-            </a>
+          <!-- Coluna central reservada exclusivamente para a imagem dos ingredientes -->
+          <div class="detox-col detox-col-imagem" id="guia-coluna-imagem">
+            <div class="guia-imagem-box" id="guia-imagem-box">
+              <img
+                id="guia-imagem-ingredientes"
+                src=""
+                alt="Imagem dos ingredientes da bebida selecionada"
+                class="guia-imagem-ingredientes"
+              />
+              <span class="guia-imagem-placeholder" id="guia-imagem-placeholder">
+                Espaço reservado para imagem dos ingredientes
+              </span>
+            </div>
           </div>
 
           <div class="detox-col">
             <h3>Benefícios</h3>
-            <ul class="lista-beneficios" id="guia-lista-beneficios"></ul>
+            <ul class="lista-beneficios" id="guia-lista-beneficios">
+              <li>Fonte de vitamina C e bromelina do abacaxi</li>
+              <li>Auxilia na digestão e reduz a retenção de líquidos</li>
+              <li>Hidratação refrescante e de baixa caloria</li>
+            </ul>
           </div>
+        </div>
+
+        <div class="guia-acao-rodape">
+          <a
+            id="guia-link-whats"
+            class="btn btn-primario btn-guia-compacto"
+            href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Hortel%C3%A3."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pedir no WhatsApp →
+          </a>
         </div>
       </div>
     </section>
@@ -338,30 +377,6 @@
             </div>
           </article>
         </div>
-
-        <div class="cardapio-contato" aria-label="Canais de contato e redes sociais">
-          <span class="cardapio-contato-item">
-            <strong>WhatsApp / Telefone:</strong>
-            <a
-              href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20card%C3%A1pio."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              (00) 98765-4321
-            </a>
-          </span>
-          <span class="cardapio-contato-separador" aria-hidden="true">•</span>
-          <span class="cardapio-contato-item">
-            <strong>Instagram:</strong>
-            <a
-              href="https://instagram.com/oxifitgourmet.exemplo"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              @oxifitgourmet.exemplo
-            </a>
-          </span>
-        </div>
       </div>
     </section>
 
@@ -369,7 +384,7 @@
       <div class="container">
         <div class="cabecalho-secao">
           <span class="tag">Depoimentos</span>
-          <h2>Quem prova, sente a diferença</h2>
+          <h2>Quem prova, sente a diferença!</h2>
         </div>
         <div class="grid-depoimentos">
           <blockquote class="card-depoimento">
@@ -388,16 +403,33 @@
   <footer class="rodape">
     <div class="container rodape-conteudo">
       <div class="rodape-marca">
-        <div class="logo-conjunto logo-rodape">
-          <img
-            src="images/logoT.png"
-            alt="Oxi Fit"
-            class="logo-imagem logo-imagem-rodape"
-          />
-          <span class="logo-gourmet">Gourmet</span>
+        <a href="#" class="logo logo-rodape-link" aria-label="Oxi Fit Gourmet - Página inicial">
+          <span class="logo-conjunto logo-rodape">
+            <img
+              src="images/logoT.png"
+              alt="Oxi Fit"
+              class="logo-imagem logo-imagem-rodape"
+            />
+            <span class="logo-gourmet">Gourmet</span>
+          </span>
+          <span class="logo-slogan">Sabor Natural, Vida Saudável</span>
+        </a>
+      </div>
+
+      <div class="rodape-contatos">
+        <div class="rodape-bloco-contato">
+          <span class="rodape-titulo">Encomendas:</span>
+          <a
+            href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Oxi%20Fit%20Gourmet."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            (00) 98765-4321
+          </a>
         </div>
-        <p class="rodape-sub">
-          Sabor Natural, Vida Saudável • Encomendas: (00) 98765-4321 • Instagram:
+
+        <div class="rodape-bloco-contato">
+          <span class="rodape-titulo">Contato:</span>
           <a
             href="https://instagram.com/oxifitgourmet.exemplo"
             target="_blank"
@@ -405,17 +437,8 @@
           >
             @oxifitgourmet.exemplo
           </a>
-        </p>
+        </div>
       </div>
-
-      <a
-        class="btn btn-destaque"
-        href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Oxi%20Fit%20Gourmet."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Encomendar agora
-      </a>
     </div>
   </footer>
 

@@ -79,9 +79,9 @@ Prioridade 2: Adicionar filtro no menu: Suchá
         - Suchá de Maçã Verde com Chá Verde
 
 Prioridade 3: Atualizar a sessão de como é feito e seus benefícios
-    - Deixar apenas a parte de ingredientes e os benefícios, remover a sessão do meio que fala do preparo e o valor.
+    - Colocar imagens dos ingredientes
 
 Prioridade 3: Melhorar a seção Destaque 
     - Incluir foto
     - Deixar mais responsivo
-    - Incluir ícones de acordo com a estétic do rótulo
+    - Incluir ícones de acordo com a estética do rótulo
