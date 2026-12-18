@@ -1,394 +1,333 @@
-const botoes = document.querySelectorAll(".filtro-btn");
-const cards = document.querySelectorAll(".card-produto");
+let WHATSAPP_NUMERO = "5500987654321";
+let CATEGORIAS_LABEL = {};
+let DESTAQUES_HERO = [];
+let GUIA_BEBIDAS = {};
+let PRODUTOS = [];
 
-botoes.forEach((botao) => {
-  botao.addEventListener("click", () => {
-    botoes.forEach((b) => b.classList.remove("ativo"));
-    botao.classList.add("ativo");
+let indiceDestaque = 0;
+let categoriaGuiaAtual = "sucos-gourmet";
 
-    const categoria = botao.dataset.categoria;
+function montarLinkWhatsApp(mensagem) {
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+}
 
-    cards.forEach((card) => {
-      const corresponde = categoria === "todos" || card.dataset.categoria === categoria;
-      card.style.display = corresponde ? "" : "none";
-    });
-  });
-});
+function limparQuantidadeIngrediente(texto) {
+  const semQuantidade = texto
+    .replace(
+      /^\s*\d+([.,]\d+)?\s*(g|kg|ml|l|un|und|col\.?|colheres?|xícaras?|pedras?|folhas?|rodelas?|fatias?)?\s*(de\s+)?/i,
+      ""
+    )
+    .trim();
 
-// Preencha `imagemIngredientes` com o caminho da imagem de cada bebida quando quiser exibir (ex.: "images/ing-abacaxi-hortela.jpg")
-const catalogoGuia = {
-  "sucos-gourmet": {
-    nomeCategoria: "Sucos Gourmet",
-    itens: [
-      {
-        nome: "Abacaxi com Hortelã",
-        preco: "R$ 7,00",
-        imagemIngredientes: "",
-        ingredientes: ["100g de abacaxi", "5 folhas de hortelã", "180 ml de água gelada", "2 pedras de gelo"],
-        beneficios: [
-          "Fonte de vitamina C e bromelina do abacaxi",
-          "Auxilia na digestão e reduz a retenção de líquidos",
-          "Hidratação refrescante e de baixa caloria"
-        ]
-      },
-      {
-        nome: "Maracujá com Manga",
-        preco: "R$ 7,50",
-        imagemIngredientes: "",
-        ingredientes: ["60g de manga picada", "40g de polpa de maracujá", "180 ml de água gelada", "2 pedras de gelo"],
-        beneficios: [
-          "Rico em vitaminas A e C",
-          "Fibras naturais que apoiam a saciedade e o intestino",
-          "Ajuda a equilibrar a vontade de doces no lanche"
-        ]
-      },
-      {
-        nome: "Melancia com Hortelã e Limão",
-        preco: "R$ 7,00",
-        imagemIngredientes: "",
-        ingredientes: ["120g de melancia sem sementes", "5 folhas de hortelã", "Suco de 1/2 limão", "100 ml de água gelada", "Gelo"],
-        beneficios: [
-          "Alta concentração de água para diminuir retenção líquida",
-          "Fonte de vitamina C e antioxidantes",
-          "Leve, refrescante e com poucas calorias"
-        ]
-      },
-      {
-        nome: "Laranja com Morango",
-        preco: "R$ 8,50",
-        imagemIngredientes: "",
-        ingredientes: ["180 ml de suco de laranja natural", "60g de morangos (frescos ou congelados)", "2 pedras de gelo", "Opcional: 3 folhas de hortelã"],
-        beneficios: [
-          "Alto teor de vitamina C e antioxidantes",
-          "Apoia as defesas naturais e a disposição diária",
-          "Sabor frutado leve e refrescante"
-        ]
-      }
-    ]
-  },
-  "suco-detox": {
-    nomeCategoria: "Suco Detox",
-    itens: [
-      {
-        nome: "Suco Verde (Couve, Abacaxi, Limão e Gengibre)",
-        preco: "R$ 9,00",
-        imagemIngredientes: "",
-        ingredientes: ["1 folha média de couve sem talo", "80g de abacaxi", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada (não coar)"],
-        beneficios: [
-          "Rico em fibras por ser servido sem coar",
-          "Auxilia na redução da retenção de líquidos",
-          "Gengibre apoia o metabolismo e o gasto calórico leve",
-          "Fonte de vitaminas A, C e K e compostos digestivos"
-        ]
-      },
-      {
-        nome: "Antitoxinas (Uva, Beterraba e Maçã)",
-        preco: "R$ 9,50",
-        imagemIngredientes: "",
-        ingredientes: ["3 a 4 uvas roxas", "35g de beterraba crua", "50g de maçã", "160 ml de água gelada"],
-        beneficios: [
-          "Rico em antioxidantes (polifenóis e betalaínas)",
-          "Fibras que favorecem a saciedade e o trânsito intestinal",
-          "Auxilia na circulação e na energia do dia a dia"
-        ]
-      }
-    ]
-  },
-  "suco-funcional": {
-    nomeCategoria: "Suco Funcional",
-    itens: [
-      {
-        nome: "Metabolismo (Abacaxi, Kiwi, Limão e Gengibre)",
-        preco: "R$ 9,50",
-        imagemIngredientes: "",
-        ingredientes: ["60g de abacaxi", "1/2 kiwi descascado (40g)", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada"],
-        beneficios: [
-          "Gengibre e limão apoiam a ativação metabólica e digestiva",
-          "Fonte de vitamina C e enzimas naturais do kiwi e abacaxi",
-          "Ajuda a diminuir retenção líquida e inchaço"
-        ]
-      },
-      {
-        nome: "Limonada Funcional (Gengibre, Hortelã e Limão)",
-        preco: "R$ 8,50",
-        imagemIngredientes: "",
-        ingredientes: ["Suco de 1 limão e 1/2", "5 folhas de hortelã", "4g de gengibre", "200 ml de água gelada", "Gelo"],
-        beneficios: [
-          "Gengibre estimula o metabolismo e auxilia na queima calórica leve",
-          "Favorece a digestão e reduz sensação de estufamento",
-          "Rico em vitamina C com baixíssima caloria"
-        ]
-      }
-    ]
-  },
-  "suco-desincha": {
-    nomeCategoria: "Suco Desincha",
-    itens: [
-      {
-        nome: "Anti-inchaço (Beterraba, Maçã, Limão e Gengibre)",
-        preco: "R$ 9,00",
-        imagemIngredientes: "",
-        ingredientes: ["40g de beterraba crua", "60g de maçã", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada (não coar)"],
-        beneficios: [
-          "Ajuda a diminuir a retenção de líquidos e o inchaço",
-          "Fibras naturais sem coar auxiliam na digestão e saciedade",
-          "Gengibre apoia o ritmo metabólico e a leveza diária"
-        ]
-      },
-      {
-        nome: "Abacaxi com Gengibre e Limão",
-        preco: "R$ 8,50",
-        imagemIngredientes: "",
-        ingredientes: ["110g de abacaxi", "1 rodela fina de gengibre (3g)", "Suco de 1/2 limão", "170 ml de água gelada", "Gelo"],
-        beneficios: [
-          "Auxilia na redução de retenção hídrica e inchaço",
-          "Bromelina e gengibre favorecem a digestão e o gasto calórico leve",
-          "Fonte de vitamina C e alta hidratação"
-        ]
-      }
-    ]
-  },
-  "suco-imunidade": {
-    nomeCategoria: "Suco Imunidade",
-    itens: [
-      {
-        nome: "Laranja, Cenoura e Cúrcuma",
-        preco: "R$ 9,50",
-        imagemIngredientes: "",
-        ingredientes: ["180 ml de suco de laranja natural", "35g de cenoura crua", "1/2 colher (chá) rasa de cúrcuma em pó", "3g de gengibre"],
-        beneficios: [
-          "Rico em vitaminas C e A (betacaroteno)",
-          "Cúrcuma e gengibre têm ação antioxidante e anti-inflamatória",
-          "Fortalece as defesas naturais e apoia a recuperação"
-        ]
-      },
-      {
-        nome: "Acerola com Limão",
-        preco: "R$ 8,50",
-        imagemIngredientes: "",
-        ingredientes: ["60g de polpa de acerola", "Suco de 1/2 limão", "180 ml de água gelada", "Gelo"],
-        beneficios: [
-          "Alto teor de vitamina C natural",
-          "Reforça o sistema imunológico e a proteção antioxidante",
-          "Leve, refrescante e de baixa caloria"
-        ]
-      },
-      {
-        nome: "Manga com Limão e Gengibre",
-        preco: "R$ 9,00",
-        imagemIngredientes: "",
-        ingredientes: ["80g de manga", "Suco de 1/2 limão", "3g de gengibre", "170 ml de água gelada", "Gelo"],
-        beneficios: [
-          "Fonte de vitaminas A e C e antioxidantes",
-          "Gengibre auxilia na digestão e no conforto gástrico",
-          "Fibras da manga ajudam na saciedade e na energia"
-        ]
-      }
-    ]
-  },
-  "vitamina-energia": {
-    nomeCategoria: "Vitamina Energia",
-    itens: [
-      {
-        nome: "Energia Matinal (Banana, Mamão e Aveia)",
-        preco: "R$ 10,00",
-        imagemIngredientes: "",
-        ingredientes: ["50g de banana", "60g de mamão", "10g de aveia em flocos", "1 pitada de canela", "160 ml de leite gelado"],
-        beneficios: [
-          "Energia sustentada para começar o dia com disposição",
-          "Aveia e mamão favorecem a saciedade e o intestino",
-          "Canela auxilia no controle glicêmico e tem toque termogênico suave"
-        ]
-      },
-      {
-        nome: "Energia Cacau (Banana, Aveia e Cacau)",
-        preco: "R$ 10,00",
-        imagemIngredientes: "",
-        ingredientes: ["70g de banana madura", "10g de aveia em flocos", "1 colher (chá) de cacau 100%", "1 pitada de canela", "160 ml de leite gelado"],
-        beneficios: [
-          "Cacau 100% fornece antioxidantes e apoia o foco e o humor",
-          "Banana e aveia garantem energia prolongada e saciedade",
-          "Ajuda a controlar a vontade de doces fora de hora"
-        ]
-      }
-    ]
-  },
-  "shake-proteico": {
-    nomeCategoria: "Shake Proteico",
-    itens: [
-      {
-        nome: "Shake Proteico Cacau e Banana",
-        preco: "R$ 15,00",
-        imagemIngredientes: "",
-        ingredientes: ["50g de banana congelada", "20g de Whey Protein", "1 colher (chá) de cacau 100%", "170 ml de leite ou água gelada"],
-        beneficios: [
-          "20g de Whey Protein para recuperação e manutenção muscular",
-          "Alta saciedade, auxiliando no controle calórico",
-          "Cacau 100% com antioxidantes para pós-treino ou lanche"
-        ]
-      },
-      {
-        nome: "Shake Proteico Morango e Aveia",
-        preco: "R$ 15,00",
-        imagemIngredientes: "",
-        ingredientes: ["60g de morangos congelados", "20g de Whey Protein", "10g de aveia em flocos", "170 ml de leite ou água gelada"],
-        beneficios: [
-          "20g de Whey Protein combinados às fibras da aveia",
-          "Saciedade duradoura e apoio à massa magra",
-          "Morangos com vitamina C e antioxidantes"
-        ]
-      }
-    ]
+  if (!semQuantidade) return texto;
+  return semQuantidade.charAt(0).toUpperCase() + semQuantidade.slice(1);
+}
+
+/* Destaque rotativo do hero */
+function inicializarHeroDestaque() {
+  const btn = document.getElementById("hero-destaque-btn");
+  const img = document.getElementById("hero-destaque-img");
+  const titulo = document.getElementById("hero-destaque-titulo");
+  const desc = document.getElementById("hero-destaque-desc");
+  const lista = document.getElementById("hero-destaque-lista");
+
+  if (!btn || !img || !titulo || !desc || !lista || !DESTAQUES_HERO.length) return;
+
+  function aplicarDestaque(index) {
+    const item = DESTAQUES_HERO[index % DESTAQUES_HERO.length];
+    img.src = item.imagem;
+    img.alt = item.alt;
+    titulo.textContent = item.titulo;
+    desc.textContent = item.descricao;
+    lista.innerHTML = item.itens.map((li) => `<li>${li}</li>`).join("");
   }
-};
 
-const guiaCatBotoes = document.querySelectorAll(".guia-cat-btn");
-const guiaBebidasContainer = document.getElementById("guia-bebidas");
-const guiaImgIngredientes = document.getElementById("guia-imagem-ingredientes");
-const guiaListaIngredientes = document.getElementById("guia-lista-ingredientes");
-const guiaListaBeneficios = document.getElementById("guia-lista-beneficios");
-const guiaLinkWhats = document.getElementById("guia-link-whats");
+  aplicarDestaque(0);
 
-let categoriaAtualGuia = "sucos-gourmet";
-let indiceBebidaAtual = 0;
+  btn.addEventListener("click", () => {
+    indiceDestaque = (indiceDestaque + 1) % DESTAQUES_HERO.length;
+    aplicarDestaque(indiceDestaque);
+  });
+}
 
-function renderizarDetalhesBebida(catKey, idx) {
-  const categoriaObj = catalogoGuia[catKey];
-  if (!categoriaObj) return;
+/* Guia "Como é feito e benefícios" */
+function renderizarGuiaBebida(bebida) {
+  const listaIngredientes = document.getElementById("guia-lista-ingredientes");
+  const listaBeneficios = document.getElementById("guia-lista-beneficios");
+  const img = document.getElementById("guia-imagem-ingredientes");
 
-  const item = categoriaObj.itens[idx] || categoriaObj.itens[0];
+  if (!bebida || !listaIngredientes || !listaBeneficios) return;
 
-  if (guiaImgIngredientes) {
-    if (item.imagemIngredientes && item.imagemIngredientes.trim() !== "") {
-      guiaImgIngredientes.src = item.imagemIngredientes;
-      guiaImgIngredientes.alt = `Ingredientes de ${item.nome}`;
-      guiaImgIngredientes.classList.add("visivel");
+  listaIngredientes.innerHTML = bebida.ingredientes
+    .map((item) => `<li>${limparQuantidadeIngrediente(item)}</li>`)
+    .join("");
+
+  listaBeneficios.innerHTML = bebida.beneficios
+    .map((item) => `<li>${item}</li>`)
+    .join("");
+
+  if (img) {
+    const srcImagem = bebida.imagemIngredientes || bebida.imagem;
+    if (srcImagem) {
+      img.src = srcImagem;
+      img.alt = `Imagem de ${bebida.nome}`;
+      img.classList.add("visivel");
     } else {
-      guiaImgIngredientes.removeAttribute("src");
-      guiaImgIngredientes.alt = `Ingredientes de ${item.nome}`;
-      guiaImgIngredientes.classList.remove("visivel");
+      img.removeAttribute("src");
+      img.classList.remove("visivel");
     }
   }
-
-  if (guiaListaIngredientes) {
-    guiaListaIngredientes.innerHTML = item.ingredientes
-      .map((ing) => `<li>${ing}</li>`)
-      .join("");
-  }
-
-  if (guiaListaBeneficios) {
-    guiaListaBeneficios.innerHTML = item.beneficios
-      .map((ben) => `<li>${ben}</li>`)
-      .join("");
-  }
-
-  if (guiaLinkWhats) {
-    const msg = encodeURIComponent(
-      `Olá! Quero pedir ${item.nome} (${categoriaObj.nomeCategoria} - ${item.preco}).`
-    );
-    guiaLinkWhats.href = `https://wa.me/5500987654321?text=${msg}`;
-  }
 }
 
-function renderizarBebidasDaCategoria(catKey, idxSelecionado = 0) {
-  const categoriaObj = catalogoGuia[catKey];
-  if (!categoriaObj || !guiaBebidasContainer) return;
+function popularSubmenusGuia() {
+  document.querySelectorAll("[data-guia-submenu]").forEach((ul) => {
+    const cat = ul.dataset.guiaSubmenu;
+    const bebidas = GUIA_BEBIDAS[cat] || [];
+    ul.innerHTML = bebidas
+      .map(
+        (bebida, idx) => `
+          <li>
+            <button
+              type="button"
+              class="filtro-item-btn ${cat === categoriaGuiaAtual && idx === 0 ? "ativo" : ""}"
+              data-guia-cat="${cat}"
+              data-bebida-idx="${idx}"
+            >
+              ${bebida.nome}
+            </button>
+          </li>
+        `
+      )
+      .join("");
+  });
+}
 
-  guiaBebidasContainer.innerHTML = "";
+function inicializarGuia() {
+  popularSubmenusGuia();
+  const inicial = (GUIA_BEBIDAS[categoriaGuiaAtual] || [])[0];
+  renderizarGuiaBebida(inicial);
+}
 
-  categoriaObj.itens.forEach((item, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `guia-bebida-btn${idx === idxSelecionado ? " ativo" : ""}`;
-    btn.textContent = item.nome;
-    btn.addEventListener("click", () => {
-      indiceBebidaAtual = idx;
-      guiaBebidasContainer.querySelectorAll(".guia-bebida-btn").forEach((b, i) => {
-        b.classList.toggle("ativo", i === idx);
-      });
-      renderizarDetalhesBebida(catKey, idx);
+/* Cardápio */
+function renderizarProdutos(categoria = "todos") {
+  const grid = document.getElementById("grid-produtos");
+  if (!grid) return;
+
+  const filtrados =
+    categoria === "todos"
+      ? PRODUTOS
+      : PRODUTOS.filter((item) => item.categoria === categoria);
+
+  grid.innerHTML = filtrados
+    .map((produto) => {
+      const msg = `Olá! Gostaria de pedir ${produto.nome} (${produto.preco}) na Dona Maria Natural.`;
+      return `
+        <article class="card-produto">
+          <div>
+            <img
+              src="${produto.imagem}"
+              alt="${produto.nome}"
+              class="card-imagem"
+              loading="lazy"
+            />
+            <span class="categoria-label">${CATEGORIAS_LABEL[produto.categoria] || produto.categoriaNome || produto.categoria}</span>
+            <h3>${produto.nome}</h3>
+            <p>${produto.descricao}</p>
+          </div>
+          <div class="card-rodape">
+            <span class="preco">${produto.preco}</span>
+            <a
+              class="btn-link"
+              href="${montarLinkWhatsApp(msg)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pedir →
+            </a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+/* Dropdowns de filtro (sem disparar "todos" ao clicar em Sucos/Shakes) */
+function inicializarDropdownsFiltro() {
+  const containers = document.querySelectorAll(".filtro-dropdowns");
+
+  function fecharSubmenus(container) {
+    container.querySelectorAll(".filtro-submenu").forEach((sub) => {
+      sub.hidden = true;
     });
-    guiaBebidasContainer.appendChild(btn);
+  }
+
+  function fecharTodos(exceto = null) {
+    document.querySelectorAll(".filtro-item-wrap.aberto").forEach((wrap) => {
+      if (wrap === exceto) return;
+      wrap.classList.remove("aberto");
+      const trigger = wrap.querySelector("[data-abrir-menu]");
+      const menu = wrap.querySelector(".filtro-menu");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+      wrap.querySelectorAll(".filtro-submenu").forEach((sub) => {
+        sub.hidden = true;
+      });
+    });
+  }
+
+  containers.forEach((container) => {
+    const isGuia = container.id === "guia-filtros";
+
+    container.querySelectorAll(".filtro-item-wrap").forEach((wrap) => {
+      const trigger = wrap.querySelector("[data-abrir-menu]");
+      const menu = wrap.querySelector(".filtro-menu");
+      const pill = wrap.querySelector(".filtro-pill");
+
+      if (trigger && menu) {
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const vaiAbrir = menu.hidden;
+          fecharTodos(vaiAbrir ? wrap : null);
+          menu.hidden = !vaiAbrir;
+          wrap.classList.toggle("aberto", vaiAbrir);
+          trigger.setAttribute("aria-expanded", String(vaiAbrir));
+        });
+      }
+
+      wrap.querySelectorAll(".filtro-sub-btn").forEach((subBtn) => {
+        subBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+
+          if (isGuia) {
+            const submenu = subBtn.nextElementSibling;
+            const jaAberto = submenu && !submenu.hidden;
+            fecharSubmenus(container);
+            if (submenu) submenu.hidden = jaAberto;
+
+            container.querySelectorAll(".filtro-sub-btn").forEach((b) => b.classList.remove("ativo"));
+            subBtn.classList.add("ativo");
+            container.querySelectorAll(".filtro-pill").forEach((p) => p.classList.remove("ativo"));
+            if (pill) pill.classList.add("ativo");
+
+            categoriaGuiaAtual = subBtn.dataset.guiaCat;
+            const bebidas = GUIA_BEBIDAS[categoriaGuiaAtual] || [];
+            if (bebidas[0]) renderizarGuiaBebida(bebidas[0]);
+          } else {
+            container.querySelectorAll(".filtro-pill").forEach((p) => p.classList.remove("ativo"));
+            container.querySelectorAll(".filtro-sub-btn").forEach((b) => b.classList.remove("ativo"));
+            subBtn.classList.add("ativo");
+            if (pill) pill.classList.add("ativo");
+            renderizarProdutos(subBtn.dataset.categoria);
+            fecharTodos();
+          }
+        });
+      });
+
+      wrap.addEventListener("click", (e) => {
+        const itemBtn = e.target.closest(".filtro-item-btn");
+        if (!itemBtn) return;
+        e.stopPropagation();
+
+        container.querySelectorAll(".filtro-item-btn").forEach((b) => b.classList.remove("ativo"));
+        itemBtn.classList.add("ativo");
+
+        const cat = itemBtn.dataset.guiaCat;
+        const idx = Number(itemBtn.dataset.bebidaIdx);
+        const bebidas = GUIA_BEBIDAS[cat] || [];
+        if (bebidas[idx]) {
+          categoriaGuiaAtual = cat;
+          renderizarGuiaBebida(bebidas[idx]);
+        }
+        fecharTodos();
+      });
+
+      const solo = wrap.querySelector(".filtro-pill-solo");
+      if (solo && pill) {
+        solo.addEventListener("click", () => {
+          container.querySelectorAll(".filtro-pill").forEach((p) => p.classList.remove("ativo"));
+          container.querySelectorAll(".filtro-sub-btn").forEach((b) => b.classList.remove("ativo"));
+          pill.classList.add("ativo");
+          fecharTodos();
+
+          if (isGuia) {
+            categoriaGuiaAtual = solo.dataset.guiaCat;
+            const bebidas = GUIA_BEBIDAS[categoriaGuiaAtual] || [];
+            if (bebidas[0]) renderizarGuiaBebida(bebidas[0]);
+          } else {
+            renderizarProdutos(solo.dataset.categoria);
+          }
+        });
+      }
+    });
   });
 
-  renderizarDetalhesBebida(catKey, idxSelecionado);
+  document.addEventListener("click", () => fecharTodos());
 }
 
-guiaCatBotoes.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    guiaCatBotoes.forEach((b) => b.classList.remove("ativo"));
-    btn.classList.add("ativo");
-    categoriaAtualGuia = btn.dataset.guiaCat;
-    indiceBebidaAtual = 0;
-    renderizarBebidasDaCategoria(categoriaAtualGuia, 0);
-  });
+function mostrarErroDados(mensagem) {
+  const grid = document.getElementById("grid-produtos");
+  const listaIng = document.getElementById("guia-lista-ingredientes");
+  if (grid) {
+    grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center;">${mensagem}</p>`;
+  }
+  if (listaIng) {
+    listaIng.innerHTML = `<li>${mensagem}</li>`;
+  }
+}
+
+/* Carrega os dados de data/catalogo.json */
+async function carregarDados() {
+  try {
+    const resp = await fetch("./data/catalogo.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+
+    if (!data || !Array.isArray(data.itens) || data.itens.length === 0) {
+      throw new Error("data/catalogo.json sem itens");
+    }
+
+    if (data.marca?.whatsapp) WHATSAPP_NUMERO = data.marca.whatsapp;
+
+    CATEGORIAS_LABEL = {};
+    (data.categorias || []).forEach((c) => {
+      CATEGORIAS_LABEL[c.slug] = c.nome;
+    });
+
+    DESTAQUES_HERO = Array.isArray(data.destaquesHero) ? data.destaquesHero : [];
+
+    GUIA_BEBIDAS = {};
+    PRODUTOS = data.itens.map((item) => {
+      if (!GUIA_BEBIDAS[item.categoria]) GUIA_BEBIDAS[item.categoria] = [];
+      GUIA_BEBIDAS[item.categoria].push({
+        nome: item.nome,
+        imagem: item.imagem,
+        imagemIngredientes: item.imagemIngredientes || "",
+        ingredientes: item.ingredientes || [],
+        beneficios: item.beneficios || [],
+      });
+
+      return {
+        nome: item.nome,
+        categoria: item.categoria,
+        categoriaNome: item.categoriaNome,
+        preco: item.preco,
+        descricao: item.resumo || "",
+        imagem: item.imagem,
+      };
+    });
+    return true;
+  } catch (erro) {
+    console.error("Erro ao carregar data/catalogo.json:", erro);
+    mostrarErroDados(`Não foi possível carregar data/catalogo.json (${erro.message}).`);
+    return false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const ok = await carregarDados();
+  inicializarDropdownsFiltro();
+  if (!ok) return;
+  inicializarHeroDestaque();
+  inicializarGuia();
+  renderizarProdutos("todos");
 });
-
-if (guiaBebidasContainer) {
-  renderizarBebidasDaCategoria(categoriaAtualGuia, indiceBebidaAtual);
-}
-
-const destaquesHero = [
-  {
-    titulo: "Suco Verde — Suco Detox",
-    imagem: "images/SDsucoverde.jpg",
-    alt: "Suco Verde (Couve, Abacaxi, Limão e Gengibre)",
-    descricao:
-      "Couve, abacaxi, limão e gengibre preparados com frescor para apoiar a rotina diária com leveza.",
-    itens: [
-      "Suco Verde e Antitoxinas",
-      "Sucos gourmet, funcionais e desincha",
-      "Vitaminas de energia e shakes proteicos",
-      "Pedido direto pelo WhatsApp"
-    ]
-  },
-  {
-    titulo: "Antitoxinas — Suco Detox",
-    imagem: "images/SDantitoxinas.jpg",
-    alt: "Suco Detox Antitoxinas (Uva, Beterraba e Maçã)",
-    descricao:
-      "Uva roxa, beterraba crua e maçã combinadas para oferecer antioxidantes, fibras e disposição no dia a dia.",
-    itens: [
-      "Antitoxinas e Suco Verde",
-      "Sucos gourmet, funcionais e desincha",
-      "Vitaminas de energia e shakes proteicos",
-      "Pedido direto pelo WhatsApp"
-    ]
-  }
-];
-
-const heroDestaqueBtn = document.getElementById("hero-destaque-btn");
-const heroDestaqueImg = document.getElementById("hero-destaque-img");
-const heroDestaqueTitulo = document.getElementById("hero-destaque-titulo");
-const heroDestaqueDesc = document.getElementById("hero-destaque-desc");
-const heroDestaqueLista = document.getElementById("hero-destaque-lista");
-
-let indiceDestaqueHero = 0;
-
-function atualizarDestaqueHero(idx) {
-  const destaque = destaquesHero[idx];
-  if (!destaque) return;
-
-  if (heroDestaqueImg) {
-    heroDestaqueImg.src = destaque.imagem;
-    heroDestaqueImg.alt = destaque.alt;
-  }
-  if (heroDestaqueTitulo) {
-    heroDestaqueTitulo.textContent = destaque.titulo;
-  }
-  if (heroDestaqueDesc) {
-    heroDestaqueDesc.textContent = destaque.descricao;
-  }
-  if (heroDestaqueLista) {
-    heroDestaqueLista.innerHTML = destaque.itens
-      .map((item) => `<li>${item}</li>`)
-      .join("");
-  }
-}
-
-if (heroDestaqueBtn) {
-  heroDestaqueBtn.addEventListener("click", () => {
-    indiceDestaqueHero = (indiceDestaqueHero + 1) % destaquesHero.length;
-    atualizarDestaqueHero(indiceDestaqueHero);
-  });
-}

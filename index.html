@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oxi Fit Gourmet | Sabor Natural, Vida Saudável</title>
+  <title>Dona Maria Natural | Saúde, sabor e frescor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Lora:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
@@ -15,16 +15,19 @@
 <body>
   <header class="topo">
     <div class="container topo-conteudo">
-      <a href="#" class="logo" aria-label="Oxi Fit Gourmet - Página inicial">
+      <a href="#" class="logo" aria-label="Dona Maria Natural - Página inicial">
         <span class="logo-conjunto">
           <img
-            src="images/logoT.png"
-            alt="Oxi Fit"
+            src="images/logot.png"
+            alt="Dona Maria Natural"
             class="logo-imagem"
           />
-          <span class="logo-gourmet">Gourmet</span>
+          <span class="logo-textos">
+            <span class="logo-marca">Dona Maria</span>
+            <span class="logo-gourmet">Natural</span>
+          </span>
         </span>
-        <span class="logo-slogan">Sabor Natural, Vida Saudável</span>
+        <span class="logo-slogan">Saúde, sabor e frescor</span>
       </a>
 
       <nav class="menu" aria-label="Navegação principal">
@@ -35,7 +38,7 @@
 
       <a
         class="btn btn-primario"
-        href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Oxi%20Fit%20Gourmet."
+        href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Dona%20Maria%20Natural."
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -67,7 +70,7 @@
           >
             <img
               id="hero-destaque-img"
-              src="images/SDsucoverde.jpg"
+              src="images/sdsucoverde.jpg"
               alt="Suco Verde (Couve, Abacaxi, Limão e Gengibre)"
               class="hero-destaque-img"
             />
@@ -78,7 +81,7 @@
             <h2 class="hero-destaque-titulo-principal">Destaques da Casa</h2>
             <h3 class="hero-destaque-subtitulo" id="hero-destaque-titulo">Suco Verde — Suco Detox</h3>
             <p class="hero-card-desc" id="hero-destaque-desc">
-              Couve, abacaxi, limão e gengibre preparados na hora para apoiar a rotina diária com frescor e leveza.
+              Couve, abacaxi, limão e gengibre preparados com frescor para apoiar a rotina diária com leveza.
             </p>
             <ul class="lista-resumo" id="hero-destaque-lista">
               <li>Suco Verde e Antitoxinas</li>
@@ -94,37 +97,83 @@
     <section id="como-e-feito" class="secao secao-detox">
       <div class="container como-e-feito-wrapper">
         <div class="cabecalho-secao centralizado">
-          <span class="tag">Oxi Fit Gourmet</span>
+          <span class="tag">Dona Maria Natural</span>
           <h2>Como é feito e benefícios</h2>
-          <p>Filtre pela categoria e escolha o suco para conferir os ingredientes e os benefícios.</p>
+          <p>Filtre pela categoria e escolha a opção para conferir os ingredientes e os benefícios.</p>
         </div>
 
-        <!-- Filtro por categoria -->
-        <div class="guia-categorias" role="tablist" aria-label="Filtrar por categoria">
-          <button type="button" class="guia-cat-btn ativo" data-guia-cat="sucos-gourmet">Sucos Gourmet</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="suco-detox">Suco Detox</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="suco-funcional">Suco Funcional</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="suco-desincha">Suco Desincha</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="suco-imunidade">Suco Imunidade</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="vitamina-energia">Vitamina Energia</button>
-          <button type="button" class="guia-cat-btn" data-guia-cat="shake-proteico">Shake Proteico</button>
-        </div>
+        <div class="filtro-dropdowns" id="guia-filtros" role="tablist" aria-label="Filtrar por categoria">
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill ativo">
+              <button type="button" class="filtro-pill-trigger" data-abrir-menu aria-expanded="false">
+                Sucos <span class="filtro-seta">▾</span>
+              </button>
+            </div>
+            <ul class="filtro-menu" hidden>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="sucos-naturais">Sucos naturais ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="sucos-naturais" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn ativo" data-guia-cat="sucos-gourmet">Sucos gourmet ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="sucos-gourmet" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="suco-detox">Sucos fit / detox ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="suco-detox" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="suco-funcional">Sucos funcionais ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="suco-funcional" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="suco-desincha">Sucos desincha ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="suco-desincha" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="suco-imunidade">Sucos imunidade ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="suco-imunidade" hidden></ul>
+              </li>
+            </ul>
+          </div>
 
-        <!-- Filtro por suco/bebida dentro da categoria -->
-        <div class="guia-bebidas" id="guia-bebidas" aria-label="Filtrar por suco"></div>
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-trigger" data-abrir-menu aria-expanded="false">
+                Shakes <span class="filtro-seta">▾</span>
+              </button>
+            </div>
+            <ul class="filtro-menu" hidden>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="shake-proteico">Shakes proteicos ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="shake-proteico" hidden></ul>
+              </li>
+              <li class="filtro-sub-wrap">
+                <button type="button" class="filtro-sub-btn guia-cat-btn" data-guia-cat="vitamina-energia">Smoothies / vitaminas ▸</button>
+                <ul class="filtro-submenu" data-guia-submenu="vitamina-energia" hidden></ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-solo guia-cat-btn" data-guia-cat="salada-de-frutas">Salada de frutas</button>
+            </div>
+          </div>
+
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-solo guia-cat-btn" data-guia-cat="acai">Açaí</button>
+            </div>
+          </div>
+        </div>
 
         <div class="detox-grid" id="guia-detalhes">
           <div class="detox-col">
             <h3>Ingredientes</h3>
-            <ul class="lista-ingredientes" id="guia-lista-ingredientes">
-              <li>100g de abacaxi</li>
-              <li>5 folhas de hortelã</li>
-              <li>180 ml de água gelada</li>
-              <li>2 pedras de gelo</li>
-            </ul>
+            <ul class="lista-ingredientes" id="guia-lista-ingredientes"></ul>
           </div>
 
-          <!-- Coluna central reservada exclusivamente para a imagem dos ingredientes -->
           <div class="detox-col detox-col-imagem" id="guia-coluna-imagem">
             <div class="guia-imagem-box" id="guia-imagem-box">
               <img
@@ -139,26 +188,10 @@
             </div>
           </div>
 
-          <div class="detox-col">
+          <div class="detox-col detox-col-beneficios">
             <h3>Benefícios</h3>
-            <ul class="lista-beneficios" id="guia-lista-beneficios">
-              <li>Fonte de vitamina C e bromelina do abacaxi</li>
-              <li>Auxilia na digestão e reduz a retenção de líquidos</li>
-              <li>Hidratação refrescante e de baixa caloria</li>
-            </ul>
+            <ul class="lista-beneficios" id="guia-lista-beneficios"></ul>
           </div>
-        </div>
-
-        <div class="guia-acao-rodape">
-          <a
-            id="guia-link-whats"
-            class="btn btn-primario btn-guia-compacto"
-            href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Hortel%C3%A3."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir no WhatsApp →
-          </a>
         </div>
       </div>
     </section>
@@ -167,216 +200,54 @@
       <div class="container">
         <div class="cabecalho-secao">
           <span class="tag">Cardápio</span>
-          <h2>Escolha sua bebida favorita</h2>
+          <h2>Escolha sua opção favorita</h2>
           <p>Filtre por categoria e clique para pedir direto no WhatsApp.</p>
         </div>
 
-        <div class="filtros" role="tablist" aria-label="Categorias do cardápio">
-          <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
-          <button class="filtro-btn" data-categoria="sucos-gourmet">Sucos Gourmet</button>
-          <button class="filtro-btn" data-categoria="suco-detox">Suco Detox</button>
-          <button class="filtro-btn" data-categoria="suco-funcional">Suco Funcional</button>
-          <button class="filtro-btn" data-categoria="suco-desincha">Suco Desincha</button>
-          <button class="filtro-btn" data-categoria="suco-imunidade">Suco Imunidade</button>
-          <button class="filtro-btn" data-categoria="vitamina-energia">Vitamina Energia</button>
-          <button class="filtro-btn" data-categoria="shake-proteico">Shake Proteico</button>
+        <div class="filtro-dropdowns" id="cardapio-filtros" role="tablist" aria-label="Categorias do cardápio">
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill ativo">
+              <button type="button" class="filtro-pill-trigger" data-abrir-menu aria-expanded="false">
+                Sucos <span class="filtro-seta">▾</span>
+              </button>
+            </div>
+            <ul class="filtro-menu" hidden>
+              <li><button type="button" class="filtro-sub-btn filtro-btn ativo" data-categoria="todos">Todos os sucos</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="sucos-naturais">Sucos naturais</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="sucos-gourmet">Sucos gourmet</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="suco-detox">Sucos fit / detox</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="suco-funcional">Sucos funcionais</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="suco-desincha">Sucos desincha</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="suco-imunidade">Sucos imunidade</button></li>
+            </ul>
+          </div>
+
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-trigger" data-abrir-menu aria-expanded="false">
+                Shakes <span class="filtro-seta">▾</span>
+              </button>
+            </div>
+            <ul class="filtro-menu" hidden>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="shake-proteico">Shakes proteicos</button></li>
+              <li><button type="button" class="filtro-sub-btn filtro-btn" data-categoria="vitamina-energia">Smoothies / vitaminas</button></li>
+            </ul>
+          </div>
+
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-solo filtro-btn" data-categoria="salada-de-frutas">Salada de frutas</button>
+            </div>
+          </div>
+
+          <div class="filtro-item-wrap">
+            <div class="filtro-pill">
+              <button type="button" class="filtro-pill-solo filtro-btn" data-categoria="acai">Açaí</button>
+            </div>
+          </div>
         </div>
 
-        <div class="grid-produtos">
-          <!-- 1. Sucos Gourmet -->
-          <article class="card-produto" data-categoria="sucos-gourmet">
-            <img src="images/SGabacaxihortela.png" alt="Suco Gourmet Abacaxi com Hortelã" class="card-imagem" />
-            <span class="categoria-label">Sucos Gourmet</span>
-            <h3>Abacaxi com Hortelã</h3>
-            <p>Abacaxi, Hortelã, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 7,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Hortel%C3%A3%20(Sucos%20Gourmet%20-%20R%24%207%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="sucos-gourmet">
-            <img src="images/SGmangamaracuja.jpg" alt="Suco Gourmet Maracujá com Manga" class="card-imagem" />
-            <span class="categoria-label">Sucos Gourmet</span>
-            <h3>Maracujá com Manga</h3>
-            <p>Manga, Maracujá, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 7,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Maracuj%C3%A1%20com%20Manga%20(Sucos%20Gourmet%20-%20R%24%207%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="sucos-gourmet">
-            <img src="images/SGmelancialimaohortela.jpg" alt="Suco Gourmet Melancia com Hortelã e Limão" class="card-imagem" />
-            <span class="categoria-label">Sucos Gourmet</span>
-            <h3>Melancia com Hortelã e Limão</h3>
-            <p>Melancia, Hortelã, Limão, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 7,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Melancia%20com%20Hortel%C3%A3%20e%20Lim%C3%A3o%20(Sucos%20Gourmet%20-%20R%24%207%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="sucos-gourmet">
-            <img src="images/SGlaranjamorango.jpg" alt="Suco Gourmet Laranja com Morango" class="card-imagem" />
-            <span class="categoria-label">Sucos Gourmet</span>
-            <h3>Laranja com Morango</h3>
-            <p>Laranja, Morango, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 8,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Laranja%20com%20Morango%20(Sucos%20Gourmet%20-%20R%24%208%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 2. Suco Detox -->
-          <article class="card-produto" data-categoria="suco-detox">
-            <img src="images/SDsucoverde.jpg" alt="Suco Detox Verde" class="card-imagem" />
-            <span class="categoria-label">Suco Detox</span>
-            <h3>Suco Verde (Couve, Abacaxi, Limão e Gengibre)</h3>
-            <p>Couve, Abacaxi, Limão, Gengibre e Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Suco%20Verde%20(Suco%20Detox%20-%20R%24%209%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="suco-detox">
-            <img src="images/SDantitoxinas.jpg" alt="Suco Detox Antitoxinas" class="card-imagem" />
-            <span class="categoria-label">Suco Detox</span>
-            <h3>Antitoxinas (Uva, Beterraba e Maçã)</h3>
-            <p>Uva Roxa, Beterraba Crua, Maçã e Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Antitoxinas%20(Suco%20Detox%20-%20R%24%209%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 3. Suco Funcional -->
-          <article class="card-produto" data-categoria="suco-funcional">
-            <img src="images/SFabacaxilimaokiwigengibre.jpg" alt="Suco Funcional Metabolismo" class="card-imagem" />
-            <span class="categoria-label">Suco Funcional</span>
-            <h3>Metabolismo (Abacaxi, Kiwi, Limão e Gengibre)</h3>
-            <p>Abacaxi, Kiwi, Limão, Gengibre e Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Metabolismo%20(Suco%20Funcional%20-%20R%24%209%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="suco-funcional">
-            <img src="images/SFlimaogengibrehortela.jpg" alt="Limonada Funcional" class="card-imagem" />
-            <span class="categoria-label">Suco Funcional</span>
-            <h3>Limonada Funcional (Gengibre, Hortelã e Limão)</h3>
-            <p>Gengibre, Hortelã, Limão, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 8,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Limonada%20Funcional%20(Suco%20Funcional%20-%20R%24%208%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 4. Suco Desincha -->
-          <article class="card-produto" data-categoria="suco-desincha">
-            <img src="images/SDIantiinchaco.jpg" alt="Suco Desincha Anti-inchaço" class="card-imagem" />
-            <span class="categoria-label">Suco Desincha</span>
-            <h3>Anti-inchaço (Beterraba, Maçã, Limão e Gengibre)</h3>
-            <p>Beterraba, Maçã, Limão, Gengibre e Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Anti-incha%C3%A7o%20(Suco%20Desincha%20-%20R%24%209%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="suco-desincha">
-            <img src="images/SDIabacaxilimaogengibre.jpg" alt="Suco Desincha Abacaxi com Gengibre e Limão" class="card-imagem" />
-            <span class="categoria-label">Suco Desincha</span>
-            <h3>Abacaxi com Gengibre e Limão</h3>
-            <p>Abacaxi, Gengibre, Limão, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 8,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Abacaxi%20com%20Gengibre%20e%20Lim%C3%A3o%20(Suco%20Desincha%20-%20R%24%208%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 5. Suco Imunidade -->
-          <article class="card-produto" data-categoria="suco-imunidade">
-            <img src="images/SIlaranjacenouracurcuma.jpg" alt="Suco Imunidade Laranja, Cenoura e Cúrcuma" class="card-imagem" />
-            <span class="categoria-label">Suco Imunidade</span>
-            <h3>Laranja, Cenoura e Cúrcuma</h3>
-            <p>Laranja, Cenoura, Cúrcuma e Gengibre.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Laranja%2C%20Cenoura%20e%20C%C3%BArcuma%20(Suco%20Imunidade%20-%20R%24%209%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="suco-imunidade">
-            <img src="images/SIacerolalimao.jpg" alt="Suco Imunidade Acerola com Limão" class="card-imagem" />
-            <span class="categoria-label">Suco Imunidade</span>
-            <h3>Acerola com Limão</h3>
-            <p>Acerola, Limão, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 8,50</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Acerola%20com%20Lim%C3%A3o%20(Suco%20Imunidade%20-%20R%24%208%2C50)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="suco-imunidade">
-            <img src="images/SImangalimãogengibre.jpg" alt="Suco Imunidade Manga com Limão e Gengibre" class="card-imagem" />
-            <span class="categoria-label">Suco Imunidade</span>
-            <h3>Manga com Limão e Gengibre</h3>
-            <p>Manga, Limão, Gengibre, Água Gelada e Gelo.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 9,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Manga%20com%20Lim%C3%A3o%20e%20Gengibre%20(Suco%20Imunidade%20-%20R%24%209%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 6. Vitamina Energia -->
-          <article class="card-produto" data-categoria="vitamina-energia">
-            <img src="images/VEmatinal.jpg" alt="Vitamina Energia Matinal" class="card-imagem" />
-            <span class="categoria-label">Vitamina Energia</span>
-            <h3>Energia Matinal (Banana, Mamão e Aveia)</h3>
-            <p>Banana, Mamão, Aveia, Canela e Leite Gelado.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 10,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Energia%20Matinal%20(Vitamina%20Energia%20-%20R%24%2010%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="vitamina-energia">
-            <img src="images/VEcacau.jpg" alt="Vitamina Energia Cacau" class="card-imagem" />
-            <span class="categoria-label">Vitamina Energia</span>
-            <h3>Energia Cacau (Banana, Aveia e Cacau)</h3>
-            <p>Banana, Aveia, Cacau, Canela e Leite Gelado.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 10,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Energia%20Cacau%20(Vitamina%20Energia%20-%20R%24%2010%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <!-- 7. Shake Proteico -->
-          <article class="card-produto" data-categoria="shake-proteico">
-            <img src="images/SPcacau.jpg" alt="Shake Proteico Cacau e Banana" class="card-imagem" />
-            <span class="categoria-label">Shake Proteico</span>
-            <h3>Shake Proteico Cacau e Banana</h3>
-            <p>Cacau, Banana, Whey Protein, Leite ou Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 15,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Shake%20Proteico%20Cacau%20e%20Banana%20(Shake%20Proteico%20-%20R%24%2015%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-
-          <article class="card-produto" data-categoria="shake-proteico">
-            <img src="images/SPmorango.jpg" alt="Shake Proteico Morango e Aveia" class="card-imagem" />
-            <span class="categoria-label">Shake Proteico</span>
-            <h3>Shake Proteico Morango e Aveia</h3>
-            <p>Morangos, Whey Protein, Aveia, Leite ou Água Gelada.</p>
-            <div class="card-rodape">
-              <span class="preco">R$ 15,00</span>
-              <a class="btn-link" href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20pedir%20Shake%20Proteico%20Morango%20e%20Aveia%20(Shake%20Proteico%20-%20R%24%2015%2C00)." target="_blank" rel="noopener noreferrer">Pedir →</a>
-            </div>
-          </article>
-        </div>
+        <div class="grid-produtos" id="grid-produtos"></div>
       </div>
     </section>
 
@@ -403,16 +274,19 @@
   <footer class="rodape">
     <div class="container rodape-conteudo">
       <div class="rodape-marca">
-        <a href="#" class="logo logo-rodape-link" aria-label="Oxi Fit Gourmet - Página inicial">
-          <span class="logo-conjunto logo-rodape">
+        <a href="#" class="logo" aria-label="Dona Maria Natural - Página inicial">
+          <span class="logo-conjunto">
             <img
-              src="images/logoT.png"
-              alt="Oxi Fit"
+              src="images/logot.png"
+              alt="Dona Maria Natural"
               class="logo-imagem logo-imagem-rodape"
             />
-            <span class="logo-gourmet">Gourmet</span>
+            <span class="logo-textos">
+              <span class="logo-marca">Dona Maria</span>
+              <span class="logo-gourmet">Natural</span>
+            </span>
           </span>
-          <span class="logo-slogan">Sabor Natural, Vida Saudável</span>
+          <span class="logo-slogan">Saúde, sabor e frescor</span>
         </a>
       </div>
 
@@ -420,7 +294,7 @@
         <div class="rodape-bloco-contato">
           <span class="rodape-titulo">Encomendas:</span>
           <a
-            href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Oxi%20Fit%20Gourmet."
+            href="https://wa.me/5500987654321?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda%20na%20Dona%20Maria%20Natural."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -431,11 +305,11 @@
         <div class="rodape-bloco-contato">
           <span class="rodape-titulo">Contato:</span>
           <a
-            href="https://instagram.com/oxifitgourmet.exemplo"
+            href="https://instagram.com/donamarianatural.exemplo"
             target="_blank"
             rel="noopener noreferrer"
           >
-            @oxifitgourmet.exemplo
+            @donamarianatural.exemplo
           </a>
         </div>
       </div>
