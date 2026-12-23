@@ -4,6 +4,13 @@ let DESTAQUES_HERO = [];
 let GUIA_BEBIDAS = {};
 let PRODUTOS = [];
 
+const CATEGORIAS_SUCOS = [
+  "sucos-naturais",
+  "sucos-gourmet",
+  "suco-funcional",
+  "sucos-sos",
+];
+
 let indiceDestaque = 0;
 let categoriaGuiaAtual = "sucos-gourmet";
 
@@ -56,7 +63,17 @@ function renderizarGuiaBebida(bebida) {
   const listaBeneficios = document.getElementById("guia-lista-beneficios");
   const img = document.getElementById("guia-imagem-ingredientes");
 
-  if (!bebida || !listaIngredientes || !listaBeneficios) return;
+  if (!listaIngredientes || !listaBeneficios) return;
+
+  if (!bebida) {
+    listaIngredientes.innerHTML = "<li>Em breve novas opções nesta categoria.</li>";
+    listaBeneficios.innerHTML = "<li>Consulte disponibilidade pelo WhatsApp.</li>";
+    if (img) {
+      img.removeAttribute("src");
+      img.classList.remove("visivel");
+    }
+    return;
+  }
 
   listaIngredientes.innerHTML = bebida.ingredientes
     .map((item) => `<li>${limparQuantidadeIngrediente(item)}</li>`)
@@ -83,6 +100,20 @@ function popularSubmenusGuia() {
   document.querySelectorAll("[data-guia-submenu]").forEach((ul) => {
     const cat = ul.dataset.guiaSubmenu;
     const bebidas = GUIA_BEBIDAS[cat] || [];
+    const btnPai = ul.previousElementSibling;
+
+    if (bebidas.length <= 1) {
+      ul.innerHTML = "";
+      ul.hidden = true;
+      if (btnPai) {
+        btnPai.dataset.guiaDireto = "true";
+        btnPai.textContent = btnPai.textContent.replace(/\s*▸\s*$/, "");
+      }
+      return;
+    }
+
+    if (btnPai) delete btnPai.dataset.guiaDireto;
+
     ul.innerHTML = bebidas
       .map(
         (bebida, idx) => `
@@ -113,14 +144,29 @@ function renderizarProdutos(categoria = "todos") {
   const grid = document.getElementById("grid-produtos");
   if (!grid) return;
 
-  const filtrados =
-    categoria === "todos"
-      ? PRODUTOS
-      : PRODUTOS.filter((item) => item.categoria === categoria);
+  let filtrados = PRODUTOS;
+
+  if (categoria === "todos") {
+    filtrados = PRODUTOS.filter((item) => CATEGORIAS_SUCOS.includes(item.categoria));
+  } else {
+    filtrados = PRODUTOS.filter((item) => item.categoria === categoria);
+  }
+
+  if (!filtrados.length) {
+    grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center;">Nenhuma opção cadastrada nesta categoria ainda.</p>`;
+    return;
+  }
 
   grid.innerHTML = filtrados
     .map((produto) => {
-      const msg = `Olá! Gostaria de pedir ${produto.nome} (${produto.preco}) na Dona Maria Natural.`;
+      const msg = `Olá! Gostaria de pedir ${produto.nome} (${produto.preco}) na OxiFit Gourmet.`;
+      const labelCategoria =
+        produto.categoria === "salada-frutas"
+          ? "Saladas"
+          : produto.categoria === "shake-acai"
+            ? "Shakes"
+            : produto.categoriaNome || CATEGORIAS_LABEL[produto.categoria] || produto.categoria;
+
       return `
         <article class="card-produto">
           <div>
@@ -130,7 +176,7 @@ function renderizarProdutos(categoria = "todos") {
               class="card-imagem"
               loading="lazy"
             />
-            <span class="categoria-label">${CATEGORIAS_LABEL[produto.categoria] || produto.categoriaNome || produto.categoria}</span>
+            <span class="categoria-label">${labelCategoria}</span>
             <h3>${produto.nome}</h3>
             <p>${produto.descricao}</p>
           </div>
@@ -199,19 +245,23 @@ function inicializarDropdownsFiltro() {
           e.stopPropagation();
 
           if (isGuia) {
+            categoriaGuiaAtual = subBtn.dataset.guiaCat;
+            const bebidas = GUIA_BEBIDAS[categoriaGuiaAtual] || [];
+            renderizarGuiaBebida(bebidas[0] || null);
+
             const submenu = subBtn.nextElementSibling;
-            const jaAberto = submenu && !submenu.hidden;
             fecharSubmenus(container);
-            if (submenu) submenu.hidden = jaAberto;
 
             container.querySelectorAll(".filtro-sub-btn").forEach((b) => b.classList.remove("ativo"));
             subBtn.classList.add("ativo");
             container.querySelectorAll(".filtro-pill").forEach((p) => p.classList.remove("ativo"));
             if (pill) pill.classList.add("ativo");
 
-            categoriaGuiaAtual = subBtn.dataset.guiaCat;
-            const bebidas = GUIA_BEBIDAS[categoriaGuiaAtual] || [];
-            if (bebidas[0]) renderizarGuiaBebida(bebidas[0]);
+            if (subBtn.dataset.guiaDireto === "true" || bebidas.length <= 1) {
+              fecharTodos();
+            } else if (submenu) {
+              submenu.hidden = false;
+            }
           } else {
             container.querySelectorAll(".filtro-pill").forEach((p) => p.classList.remove("ativo"));
             container.querySelectorAll(".filtro-sub-btn").forEach((b) => b.classList.remove("ativo"));
@@ -252,7 +302,7 @@ function inicializarDropdownsFiltro() {
           if (isGuia) {
             categoriaGuiaAtual = solo.dataset.guiaCat;
             const bebidas = GUIA_BEBIDAS[categoriaGuiaAtual] || [];
-            if (bebidas[0]) renderizarGuiaBebida(bebidas[0]);
+            renderizarGuiaBebida(bebidas[0] || null);
           } else {
             renderizarProdutos(solo.dataset.categoria);
           }

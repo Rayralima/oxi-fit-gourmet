@@ -1,45 +1,193 @@
 {
   "marca": {
-    "nome": "Dona Maria Natural",
+    "nome": "OxiFit Gourmet",
     "slogan": "Saúde, sabor e frescor",
     "whatsapp": "5500987654321"
   },
   "categorias": [
+    { "slug": "sucos-naturais", "nome": "Sucos Naturais" },
     { "slug": "sucos-gourmet", "nome": "Sucos Gourmet" },
-    { "slug": "suco-detox", "nome": "Suco Detox" },
-    { "slug": "suco-funcional", "nome": "Suco Funcional" },
-    { "slug": "suco-desincha", "nome": "Suco Desincha" },
-    { "slug": "suco-imunidade", "nome": "Suco Imunidade" },
-    { "slug": "vitamina-energia", "nome": "Vitamina Energia" },
-    { "slug": "shake-proteico", "nome": "Shake Proteico" }
+    { "slug": "suco-funcional", "nome": "Sucos Funcionais" },
+    { "slug": "sucos-sos", "nome": "Sucos SOS" },
+    { "slug": "vitamina-energia", "nome": "Vitaminas" },
+    { "slug": "shake-proteico", "nome": "Shake Proteico" },
+    { "slug": "salada-frutas", "nome": "Salada de Frutas" },
+    { "slug": "shake-acai", "nome": "Shake Açaí" }
   ],
   "destaquesHero": [
     {
-      "titulo": "Suco Verde — Suco Detox",
-      "imagem": "images/sdsucoverde.jpg",
-      "alt": "Suco Verde (Couve, Abacaxi, Limão e Gengibre)",
-      "descricao": "Couve, abacaxi, limão e gengibre preparados com frescor para apoiar a rotina diária com leveza.",
+      "titulo": "SOS - Sucos Detox e Suchás",
+      "imagem": "images/sosdetoxverde.jpeg",
+      "alt": "Sucos Detox e Suchás",
+      "descricao": "Sucos detox combinados com suchás termogênicos ou diuréticos, consumidos juntos ou separados no dia a dia.",
       "itens": [
-        "Suco Verde e Antitoxinas",
-        "Sucos gourmet, funcionais e desincha",
-        "Vitaminas de energia e shakes proteicos",
+        "Sucos Detox e Suchás",
+        "Combinação inteligente de sucos detox e suchás",
+        "Zero trabalho de preparo",
+        "Constância na rotina",
         "Pedido direto pelo WhatsApp"
       ]
     },
     {
-      "titulo": "Antitoxinas — Suco Detox",
-      "imagem": "images/sdantitoxinas.jpg",
-      "alt": "Suco Detox Antitoxinas (Uva, Beterraba e Maçã)",
-      "descricao": "Uva roxa, beterraba crua e maçã combinadas para oferecer antioxidantes, fibras e disposição no dia a dia.",
+      "titulo": "Sucos - Gourmet",
+      "imagem": "images/sggoiabamaracuja.jpeg",
+      "alt": "Sucos Gourmet",
+      "descricao": "Sucos gourmet, preparados com frutas frescas e ingredientes selecionados para oferecer sabor, frescor e benefícios à saúde.",
       "itens": [
-        "Antitoxinas e Suco Verde",
-        "Sucos gourmet, funcionais e desincha",
-        "Vitaminas de energia e shakes proteicos",
+        "Sucos gourmet, preparados com frutas frescas e ingredientes selecionados",
+        "Benefícios à saúde e frescor",
+        "Sabor e frescor",
         "Pedido direto pelo WhatsApp"
       ]
     }
   ],
   "itens": [
+    {
+      "id": "shake-acai",
+      "categoria": "shake-acai",
+      "categoriaNome": "Shakes",
+      "nome": "Shake Açaí com Ninho",
+      "resumo": "Açaí, Leite Ninho, Banana e Gelo.",
+      "preco": "R$ 15,00",
+      "imagem": "images/shakeacaininho.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["Açaí", "Leite Ninho", "Banana", "Gelo"],
+      "beneficios": [
+        "Rico em antioxidantes e energia natural do açaí",
+        "Fornece proteínas e cálcio do leite Ninho",
+        "Banana para energia e fibras",
+        "Sabor doce e refrescante, ideal para lanche ou pós-treino"
+      ]
+    },
+    {
+      "id": "salada-frutas",
+      "categoria": "salada-frutas",
+      "categoriaNome": "Saladas",
+      "nome": "Salada de Frutas",
+      "resumo": "Frutas frescas da estação, cortadas e prontas para consumo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/saladafrutas.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["Frutas frescas da estação"],
+      "beneficios": [
+        "Rico em vitaminas, minerais e antioxidantes",
+        "Apoia a hidratação e o bem-estar diário",
+        "Sabor natural e refrescante"
+      ]
+    },
+    {
+      "id": "laranja",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Laranja",
+      "resumo": "Laranja, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucolaranjanatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["180 ml de suco de laranja natural", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C e antioxidantes",
+        "Apoia as defesas naturais e a disposição diária",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "acerola",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Acerola",
+      "resumo": "Acerola, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucoacerolanatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["100g de acerola", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C e antioxidantes",
+        "Apoia as defesas naturais e a disposição diária",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "caju",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Caju",
+      "resumo": "Caju, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucocajunatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["100g de caju", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C e colágeno",
+        "Auxilia na absorção de ferro e melhora a saúde da pele",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "goiaba",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Goiaba",
+      "resumo": "Goiaba, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucogoiabanatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["100g de goiaba", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C e fibras",
+        "Favorece a digestão e reduz sensação de estufamento",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "limao",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Limão",
+      "resumo": "Limão, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucolimaonatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["1 limão", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C, antioxidantes e potássio",
+        "Apoia as defesas naturais e na saúde da pele",
+        "Ajuda no emagracimento e na digestão",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "maracuja",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Maracujá",
+      "resumo": "Maracujá, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucomaracujanatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["100g de polpa de maracujá", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em vitamina C e antioxidantes",
+        "Auxilia na redução da ansiedade e melhora o sono",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
+    {
+      "id": "uva",
+      "categoria": "sucos-naturais",
+      "categoriaNome": "Sucos Naturais",
+      "nome": "Uva",
+      "resumo": "Uva, Água Gelada e Gelo.",
+      "preco": "R$ 6,00",
+      "imagem": "images/sucouvanatural.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["100g de uva", "2 pedras de gelo"],
+      "beneficios": [
+        "Rico em antioxidantes e polifenóis",
+        "Auxilia na saúde cardiovascular e na disposição diária",
+        "Sabor frutado leve e refrescante"
+      ]
+    },
     {
       "id": "abacaxi-hortela",
       "categoria": "sucos-gourmet",
@@ -47,7 +195,7 @@
       "nome": "Abacaxi com Hortelã",
       "resumo": "Abacaxi, Hortelã, Água Gelada e Gelo.",
       "preco": "R$ 7,00",
-      "imagem": "images/sgabacaxihortela.png",
+      "imagem": "images/sgabacaxihortela.jpeg",
       "imagemIngredientes": "",
       "ingredientes": ["100g de abacaxi", "5 folhas de hortelã", "180 ml de água gelada", "2 pedras de gelo"],
       "beneficios": [
@@ -63,7 +211,7 @@
       "nome": "Maracujá com Manga",
       "resumo": "Manga, Maracujá, Água Gelada e Gelo.",
       "preco": "R$ 7,50",
-      "imagem": "images/sgmangamaracuja.jpg",
+      "imagem": "images/sgmangamaracuja.jpeg",
       "imagemIngredientes": "",
       "ingredientes": ["60g de manga picada", "40g de polpa de maracujá", "180 ml de água gelada", "2 pedras de gelo"],
       "beneficios": [
@@ -73,19 +221,19 @@
       ]
     },
     {
-      "id": "melancia-hortela-limao",
+      "id": "melancia-hortela-morango",
       "categoria": "sucos-gourmet",
       "categoriaNome": "Sucos Gourmet",
-      "nome": "Melancia com Hortelã e Limão",
-      "resumo": "Melancia, Hortelã, Limão, Água Gelada e Gelo.",
+      "nome": "Melancia com Hortelã e Morango",
+      "resumo": "Melancia, Hortelã, Morango, Água Gelada e Gelo.",
       "preco": "R$ 7,00",
-      "imagem": "images/sgmelancialimaohortela.jpg",
+      "imagem": "images/sgmelanciamorangohortela.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["120g de melancia sem sementes", "5 folhas de hortelã", "Suco de 1/2 limão", "100 ml de água gelada", "Gelo"],
+      "ingredientes": ["120g de melancia sem sementes", "5 folhas de hortelã", "60g de morangos", "100 ml de água gelada", "Gelo"],
       "beneficios": [
-        "Alta concentração de água para diminuir retenção líquida",
-        "Fonte de vitamina C e antioxidantes",
-        "Leve, refrescante e com poucas calorias"
+        "Rico em água e antioxidantes naturais",
+        "Auxilia na hidratação e na disposição diária",
+        "Sabor refrescante e leve, ideal para o verão"
       ]
     },
     {
@@ -95,9 +243,9 @@
       "nome": "Laranja com Morango",
       "resumo": "Laranja, Morango, Água Gelada e Gelo.",
       "preco": "R$ 8,50",
-      "imagem": "images/sglaranjamorango.jpg",
+      "imagem": "images/sglaranjamorango.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["180 ml de suco de laranja natural", "60g de morangos (frescos ou congelados)", "2 pedras de gelo", "Opcional: 3 folhas de hortelã"],
+      "ingredientes": ["180 ml de suco de laranja natural", "60g de morango", "2 pedras de gelo"],
       "beneficios": [
         "Alto teor de vitamina C e antioxidantes",
         "Apoia as defesas naturais e a disposição diária",
@@ -105,126 +253,61 @@
       ]
     },
     {
-      "id": "suco-verde-detox",
-      "categoria": "suco-detox",
-      "categoriaNome": "Suco Detox",
-      "nome": "Suco Verde (Couve, Abacaxi, Limão e Gengibre)",
-      "resumo": "Couve, Abacaxi, Limão, Gengibre e Água Gelada.",
-      "preco": "R$ 9,00",
-      "imagem": "images/sdsucoverde.jpg",
+      "id": "mamao-laranja",
+      "categoria": "sucos-gourmet",
+      "categoriaNome": "Sucos Gourmet",
+      "nome": "Mamão com Laranja",
+      "resumo": "Mamão, Laranja, Água Gelada e Gelo.",
+      "preco": "R$ 8,00",
+      "imagem": "images/sgmamaolaranja.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["1 folha média de couve sem talo", "80g de abacaxi", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada (não coar)"],
+      "ingredientes": ["100g de mamão", "180 ml de suco de laranja natural", "2 pedras de gelo"],
       "beneficios": [
-        "Rico em fibras por ser servido sem coar",
-        "Auxilia na redução da retenção de líquidos",
-        "Gengibre apoia o metabolismo e o gasto calórico leve",
-        "Fonte de vitaminas A, C e K e compostos digestivos"
+        "Rico em fibras e vitaminas A e C",
+        "Auxilia na digestão e na saciedade",
+        "Sabor doce e refrescante, ideal para o lanche da tarde"
       ]
     },
     {
-      "id": "antitoxinas-detox",
-      "categoria": "suco-detox",
-      "categoriaNome": "Suco Detox",
-      "nome": "Antitoxinas (Uva, Beterraba e Maçã)",
-      "resumo": "Uva Roxa, Beterraba Crua, Maçã e Água Gelada.",
-      "preco": "R$ 9,50",
-      "imagem": "images/sdantitoxinas.jpg",
-      "imagemIngredientes": "",
-      "ingredientes": ["3 a 4 uvas roxas", "35g de beterraba crua", "50g de maçã", "160 ml de água gelada"],
-      "beneficios": [
-        "Rico em antioxidantes (polifenóis e betalaínas)",
-        "Fibras que favorecem a saciedade e o trânsito intestinal",
-        "Auxilia na circulação e na energia do dia a dia"
-      ]
-    },
-    {
-      "id": "metabolismo-funcional",
-      "categoria": "suco-funcional",
-      "categoriaNome": "Suco Funcional",
-      "nome": "Metabolismo (Abacaxi, Kiwi, Limão e Gengibre)",
-      "resumo": "Abacaxi, Kiwi, Limão, Gengibre e Água Gelada.",
-      "preco": "R$ 9,50",
-      "imagem": "images/sfabacaxilimaokiwigengibre.jpg",
-      "imagemIngredientes": "",
-      "ingredientes": ["60g de abacaxi", "1/2 kiwi descascado (40g)", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada"],
-      "beneficios": [
-        "Gengibre e limão apoiam a ativação metabólica e digestiva",
-        "Fonte de vitamina C e enzimas naturais do kiwi e abacaxi",
-        "Ajuda a diminuir retenção líquida e inchaço"
-      ]
-    },
-    {
-      "id": "limonada-funcional",
-      "categoria": "suco-funcional",
-      "categoriaNome": "Suco Funcional",
-      "nome": "Limonada Funcional (Gengibre, Hortelã e Limão)",
-      "resumo": "Gengibre, Hortelã, Limão, Água Gelada e Gelo.",
+      "id": "goiaba-maracuja",
+      "categoria": "sucos-gourmet",
+      "categoriaNome": "Sucos Gourmet",
+      "nome": "Goiaba com Maracujá",
+      "resumo": "Goiaba, Maracujá, Água Gelada e Gelo.",
       "preco": "R$ 8,50",
-      "imagem": "images/sflimaogengibrehortela.jpg",
+      "imagem": "images/sggoiabamaracuja.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["Suco de 1 limão e 1/2", "5 folhas de hortelã", "4g de gengibre", "200 ml de água gelada", "Gelo"],
+      "ingredientes": ["100g de goiaba", "180 ml de suco de maracujá", "2 pedras de gelo"],
       "beneficios": [
-        "Gengibre estimula o metabolismo e auxilia na queima calórica leve",
-        "Favorece a digestão e reduz sensação de estufamento",
-        "Rico em vitamina C com baixíssima caloria"
+        "Rico em vitamina C e antioxidantes naturais",
+        "Auxilia na hidratação e na disposição diária",
+        "Sabor tropical e refrescante, ideal para o verão"
       ]
     },
     {
-      "id": "anti-inchaco",
-      "categoria": "suco-desincha",
-      "categoriaNome": "Suco Desincha",
-      "nome": "Anti-inchaço (Beterraba, Maçã, Limão e Gengibre)",
-      "resumo": "Beterraba, Maçã, Limão, Gengibre e Água Gelada.",
-      "preco": "R$ 9,00",
-      "imagem": "images/sdiantiinchaco.jpg",
-      "imagemIngredientes": "",
-      "ingredientes": ["40g de beterraba crua", "60g de maçã", "Suco de 1/2 limão", "3g de gengibre", "160 ml de água gelada (não coar)"],
-      "beneficios": [
-        "Ajuda a diminuir a retenção de líquidos e o inchaço",
-        "Fibras naturais sem coar auxiliam na digestão e saciedade",
-        "Gengibre apoia o ritmo metabólico e a leveza diária"
-      ]
-    },
-    {
-      "id": "abacaxi-gengibre-limao",
-      "categoria": "suco-desincha",
-      "categoriaNome": "Suco Desincha",
-      "nome": "Abacaxi com Gengibre e Limão",
-      "resumo": "Abacaxi, Gengibre, Limão, Água Gelada e Gelo.",
+      "id": "morango-maracuja",
+      "categoria": "sucos-gourmet",
+      "categoriaNome": "Sucos Gourmet",
+      "nome": "Maracujá com Morango",
+      "resumo": "Morango, Maracujá, Água Gelada e Gelo.",
       "preco": "R$ 8,50",
-      "imagem": "images/sdiabacaxilimaogengibre.jpg",
+      "imagem": "images/sgmaracujamorango.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["110g de abacaxi", "1 rodela fina de gengibre (3g)", "Suco de 1/2 limão", "170 ml de água gelada", "Gelo"],
+      "ingredientes": ["60g de morango", "180 ml de suco de maracujá", "2 pedras de gelo"],
       "beneficios": [
-        "Auxilia na redução de retenção hídrica e inchaço",
-        "Bromelina e gengibre favorecem a digestão e o gasto calórico leve",
-        "Fonte de vitamina C e alta hidratação"
-      ]
-    },
-    {
-      "id": "laranja-cenoura-curcuma",
-      "categoria": "suco-imunidade",
-      "categoriaNome": "Suco Imunidade",
-      "nome": "Laranja, Cenoura e Cúrcuma",
-      "resumo": "Laranja, Cenoura, Cúrcuma e Gengibre.",
-      "preco": "R$ 9,50",
-      "imagem": "images/silaranjacenouracurcuma.jpg",
-      "imagemIngredientes": "",
-      "ingredientes": ["180 ml de suco de laranja natural", "35g de cenoura crua", "1/2 colher (chá) rasa de cúrcuma em pó", "3g de gengibre"],
-      "beneficios": [
-        "Rico em vitaminas C e A (betacaroteno)",
-        "Cúrcuma e gengibre têm ação antioxidante e anti-inflamatória",
-        "Fortalece as defesas naturais e apoia a recuperação"
+        "Rico em vitamina C e antioxidantes naturais",
+        "Auxilia na hidratação e na disposição diária",
+        "Sabor tropical e refrescante, ideal para o verão"
       ]
     },
     {
       "id": "acerola-limao",
-      "categoria": "suco-imunidade",
-      "categoriaNome": "Suco Imunidade",
+      "categoria": "sucos-gourmet",
+      "categoriaNome": "Sucos Gourmet",
       "nome": "Acerola com Limão",
       "resumo": "Acerola, Limão, Água Gelada e Gelo.",
       "preco": "R$ 8,50",
-      "imagem": "images/siacerolalimao.jpg",
+      "imagem": "images/sgacerolalimao.jpeg",
       "imagemIngredientes": "",
       "ingredientes": ["60g de polpa de acerola", "Suco de 1/2 limão", "180 ml de água gelada", "Gelo"],
       "beneficios": [
@@ -234,25 +317,230 @@
       ]
     },
     {
-      "id": "manga-limao-gengibre",
-      "categoria": "suco-imunidade",
-      "categoriaNome": "Suco Imunidade",
-      "nome": "Manga com Limão e Gengibre",
-      "resumo": "Manga, Limão, Gengibre, Água Gelada e Gelo.",
-      "preco": "R$ 9,00",
-      "imagem": "images/simangalimaogengibre.jpg",
+      "id": "suco-yellow-pre-treino",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Yellow Pré-Treino",
+      "resumo": "manga, maracujá, gengibre, linhaça, colágeno, água gelada.",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfyellowpretreino.jpeg",
       "imagemIngredientes": "",
-      "ingredientes": ["80g de manga", "Suco de 1/2 limão", "3g de gengibre", "170 ml de água gelada", "Gelo"],
+      "ingredientes": ["80g de manga", "60g de maracujá", "3g de gengibre", "10g de linhaça", "colágeno hidrolisado", "160 ml de água gelada"],
       "beneficios": [
-        "Fonte de vitaminas A e C e antioxidantes",
+        "Rico em vitaminas A e C e antioxidantes",
         "Gengibre auxilia na digestão e no conforto gástrico",
-        "Fibras da manga ajudam na saciedade e na energia"
+        "Fibras da manga e maracujá ajudam na saciedade e na energia",
+        "Linhaça e colágeno apoiam a saúde da pele, articulações e músculos",
+        "Ideal para consumo antes do treino, fornecendo energia e nutrientes"
+      ]
+    },
+    {
+      "id": "suco-rosa-pre-treino",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Rosa Pré-Treino",
+      "resumo": "morango, beterraba e água gelada.",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfrosapretreino.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["80g de morango", "60g de beterraba", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Beterraba auxilia na circulação e na energia durante o treino",
+        "Morango fornece vitamina C e antioxidantes",
+        "Apoia a saúde cardiovascular e a recuperação muscular",
+        "Ideal para consumo antes do treino, fornecendo energia e nutrientes"
+      ]
+    },
+    {
+      "id": "suco-verde-spirulina",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Verde com Spirulina",
+      "resumo": "Couve, Abacaxi, Spirulina, pepino, Gengibre e Água Gelada.",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfsucoverdespirulina.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["30g de couve", "60g de abacaxi", "3g de spirulina em pó", "50g de pepino", "3g de gengibre", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Auxilia na desintoxicação e na energia diária",
+        "Gengibre favorece a digestão e o frescor",
+        "Spirulina é uma fonte de proteínas, vitaminas e minerais",
+        "Reduz inchaço no corpo e tem ação termogênica",
+        "Fortalece o sistema imunológico e apoia a saúde da pele",
+        "Acelera o metabolismo e elimina toxinas do organismo"
+      ]
+    },
+    {
+      "id": "suco-acelera-metabolismo",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Acelera Metabolismo",
+      "resumo": "Abacaxi, Maçã, Hortelã, Couve, Kiwi e Água Gelada.",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfmetabolismo.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["60g de abacaxi", "50g de maçã", "10g de hortelã", "30g de couve", "kiwi", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Auxilia na desintoxicação e na energia diária",
+        "Acelera o metabolismo e elimina toxinas do organismo",
+        "Reduz inchaço no corpo e tem ação termogênica",
+        "Fortalece o sistema imunológico e apoia a saúde da pele"
+
+      ]
+    },
+    {
+      "id": "suco-imunidade",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Imunidade",
+      "resumo": "Beterraba, Cenoura, Laranja, Gengibre, Maçã e Água",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfimunidade.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["60g de beterraba", "30g de cenoura", "50g de laranja", "3g de gengibre", "50g de maçã", "160 ml de água gelada"],
+      "beneficios": [
+        "Fortalece as defesas naturais e apoia a recuperação",
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Gengibre e cenoura favorecem a digestão e o frescor",
+        "Beterraba é fonte de fibras e nitratos, auxiliando na circulação",
+        "Auxilia na redução da inflamação e no bem-estar geral",
+        "Contribui para a saúde cardiovascular e redução do estresse oxidativo"
+      ]
+    },
+    {
+      "id": "suco-anti-inflamatorio",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Anti-inflamatório",
+      "resumo": "Uva, Couve, Maçã e Linhaça",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfantiinflamatorio.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["60g de uva", "30g de couve", "50g de maçã", "10g de linhaça", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Auxilia na redução da inflamação e no bem-estar geral",
+        "Gengibre e couve favorecem a digestão e o frescor",
+        "Linhaça é fonte de fibras e ácidos graxos essenciais",
+        "Fortalece o sistema imunológico e apoia a saúde da pele",
+        "Contribui para a saúde cardiovascular e redução do estresse oxidativo"
+      ]
+    },
+    {
+      "id": "suco-calmante",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Suco Calmante",
+      "resumo": "Camomila, Erva-cidreira, Maracujá e Gelo",
+      "preco": "R$ 9,50",
+      "imagem": "images/sfcalmante.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["60g de camomila", "30g de erva-cidreira", "50g de maracujá", "10g de gelo", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, vitaminas e minerais",
+        "Auxilia na redução da ansiedade e melhora o sono",
+        "Camomila e erva-cidreira têm efeito calmante e relaxante",
+        "Maracujá é fonte de fibras e flavonoides, auxiliando na digestão e no bem-estar geral"
+      ]
+    },
+    {
+      "id": "maracuja-cenoura",
+      "categoria": "suco-funcional",
+      "categoriaNome": "Sucos Funcionais",
+      "nome": "Maracujá com Cenoura",
+      "resumo": "Maracujá, Cenoura, Gengibre, Água Gelada e Gelo.",
+      "preco": "R$ 9,00",
+      "imagem": "images/sfmaracujacenoura.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["80g de maracujá", "35g de cenoura", "170 ml de água gelada", "Gelo"],
+      "beneficios": [
+        "Rico em vitaminas A e C e antioxidantes",
+        "Gengibre auxilia na digestão e no conforto gástrico",
+        "Fibras da cenoura ajudam na saciedade e na energia",
+        "Auxilia na redução de retenção hídrica e inchaço",
+        "Fortalece as defesas naturais e apoia a recuperação"
+      ]
+    },
+    {
+      "id": "detox-verde-sos",
+      "categoria": "sucos-sos",
+      "categoriaNome": "Sucos SOS",
+      "nome": "Detox Verde",
+      "resumo": "Couve, Abacaxi, Hortelã, Maçã, Linhaça, Colágeno Hidrolisado, Gengibre e Água Gelada.",
+      "preco": "R$ 10,00",
+      "imagem": "images/sosdetoxverde.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["30g de couve", "60g de abacaxi", "5 folhas de hortelã", "50g de maçã", " linhaça", "colágeno hidrolisado", "3g de gengibre", "160 ml de água gelada"],
+      "beneficios": [
+        "Rico em antioxidantes, fibras e vitaminas",
+        "Auxilia na desintoxicação e na energia diária",
+        "Gengibre e hortelã favorecem a digestão e o frescor",
+        "Reduz inchaço no corpo e tem ação termogênica",
+        "Fortalece o sistema imunológico e apoia a saúde da pele",
+        "Acelera o metabolismo e elimina toxinas do organismo"
+      ]
+    },
+    {
+      "id": "betacaroteno-sos",
+      "categoria": "sucos-sos",
+      "categoriaNome": "Sucos SOS",
+      "nome": "Betacaroteno",
+      "resumo": "Cenoura, Maracujá, Maçã, Gengibre, Linhaça, Colágeno Hidrolisado e Água Gelada",
+      "preco": "R$ 10,00",
+      "imagem": "images/sosbetacaroteno.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["30g de cenoura", "60g de maracujá", "50g de maçã", "3g de gengibre", "10g de linhaça", "colágeno hidrolisado", "160 ml de água gelada"],
+      "beneficios": [
+        "Combate Radicais Livres e auxilia na saúde da pele",
+        "Rico em fibras e vitaminas A e C",
+        "Fortalece o sistema imunológico e reduz o risco de doenças degenerativas",
+        "Contribui para o bom funcionamento do sistema respiratório e cardiovascular",
+        "Estimula a manutenção do bronzeado natural",
+        "Protege contra os danos causados pela exposição solar"
+      ]
+    },
+    {
+      "id": "sucha-termogenico-sos",
+      "categoria": "sucos-sos",
+      "categoriaNome": "Sucos SOS",
+      "nome": "Suchá Termogenico",
+      "resumo": "Chá de Hibisco, Gengibre, Canela em Pau e Melancia",
+      "preco": "R$ 10,00",
+      "imagem": "images/sostermogenico.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["Chá de hibisco", "3g de gengibre", "1 canela em pau", "60g de melancia"],
+      "beneficios": [
+        "Tem efeito termogênico, acelera o metabolismo e aumenta a energia gasta na digestão",
+        "Favorece a queima de gordura e o emagrecimento.",
+        "Tem ação antioxidante e desintoxicante",
+        "Reúne vitaminas e minerais das frutas, hortaliças e ervas com compostos bioativos do chá.",
+        "Atua como aliado no combate à inflamação e no controle da pressão arterial e do diabetes."
+      ]
+    },
+    {
+      "id": "sucha-diuretico-sos",
+      "categoria": "sucos-sos",
+      "categoriaNome": "Sucos SOS",
+      "nome": "Suchá Diurético",
+      "resumo": "Chá verde, Abacaxi e Hortelã",
+      "preco": "R$ 10,00",
+      "imagem": "images/sosdiuretico.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["Chá verde", "60g de abacaxi", "5 folhas de hortelã"],
+      "beneficios": [
+        "Tem ação diurética",
+        "Ajuda a eliminar líquidos e reduzir a retenção",
+        "Tem ação antioxidante e desintoxicante",
+        "Reúne vitaminas e minerais das frutas, hortaliças e ervas com compostos bioativos do chá."
       ]
     },
     {
       "id": "energia-matinal",
       "categoria": "vitamina-energia",
-      "categoriaNome": "Vitamina Energia",
+      "categoriaNome": "Vitaminas",
       "nome": "Energia Matinal (Banana, Mamão e Aveia)",
       "resumo": "Banana, Mamão, Aveia, Canela e Leite Gelado.",
       "preco": "R$ 10,00",
@@ -268,7 +556,7 @@
     {
       "id": "energia-cacau",
       "categoria": "vitamina-energia",
-      "categoriaNome": "Vitamina Energia",
+      "categoriaNome": "Vitaminas",
       "nome": "Energia Cacau (Banana, Aveia e Cacau)",
       "resumo": "Banana, Aveia, Cacau, Canela e Leite Gelado.",
       "preco": "R$ 10,00",
@@ -282,6 +570,22 @@
       ]
     },
     {
+      "id": "shake-morango-maracuja",
+      "categoria": "shake-proteico",
+      "categoriaNome": "Shake Proteico",
+      "nome": "Shake Proteico Morango e Maracujá",
+      "resumo": "Morango, Maracujá, Whey Protein, Leite.",
+      "preco": "R$ 15,00",
+      "imagem": "images/spmorangomaracuja.jpeg",
+      "imagemIngredientes": "",
+      "ingredientes": ["60g de morangos congelados", "60g de maracujá", "20g de Whey Protein", "170 ml de leite"],
+      "beneficios": [
+        "20g de Whey Protein para recuperação e manutenção muscular",
+        "Alta saciedade, auxiliando no controle calórico",
+        "Morangos e maracujá com vitamina C e antioxidantes"
+      ]
+    },
+    {
       "id": "shake-cacau-banana",
       "categoria": "shake-proteico",
       "categoriaNome": "Shake Proteico",
@@ -290,7 +594,7 @@
       "preco": "R$ 15,00",
       "imagem": "images/spcacau.jpg",
       "imagemIngredientes": "",
-      "ingredientes": ["50g de banana congelada", "20g de Whey Protein", "1 colher (chá) de cacau 100%", "170 ml de leite ou água gelada"],
+      "ingredientes": ["50g de banana congelada", "20g de Whey Protein", "1 colher (chá) de cacau 100%", "170 ml de leite"],
       "beneficios": [
         "20g de Whey Protein para recuperação e manutenção muscular",
         "Alta saciedade, auxiliando no controle calórico",
