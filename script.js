@@ -163,10 +163,7 @@ function renderizarProdutos(categoria = "todos") {
       const labelCategoria =
         produto.categoria === "salada-frutas"
           ? "Saladas"
-          : produto.categoria === "shake-acai"
-            ? "Shakes"
             : produto.categoriaNome || CATEGORIAS_LABEL[produto.categoria] || produto.categoria;
-
       return `
         <article class="card-produto">
           <div>
